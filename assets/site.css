@@ -646,3 +646,19 @@ html[data-lang="en"] .hud__en, html[data-lang="de"] .hud__de { opacity: 1; text-
 .page .box { border: 2px solid var(--gold); padding: var(--s3); }
 
 .explicit { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; font: 400 .5em/1 var(--f-text); background: var(--bone); color: #000; vertical-align: middle; margin-left: .3em; border-radius: 2px; }
+
+/* ---------- Einwilligung: Banner und Abfrage im Player ---------- */
+.consent-bar { position: fixed; left: var(--s2); right: var(--s2); bottom: max(var(--s2), env(safe-area-inset-bottom)); z-index: 70;
+  max-width: 40rem; margin: 0 auto; padding: var(--s3); background: #0b0b0b; border: 2px solid var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,.8); }
+.consent-bar__text { margin: 0 0 var(--s2); font-size: 1rem; line-height: 1.35; color: var(--bone); }
+.consent-bar__text a { color: #fff; display: inline-block; padding: 10px 0; margin: -10px 0; }
+.consent-bar__label { margin: 0 0 var(--s1); color: var(--gold); }
+.consent-bar__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.consent-bar__actions .btn { min-height: 48px; justify-content: center; }
+.consent-bar__state { margin: var(--s2) 0 0; color: var(--bone-dim); font-size: .95rem; }
+.consent-bar__state:empty { display: none; }
+.tray__ask { padding: var(--s3); color: var(--bone); }
+.tray__ask p { margin: 0 0 var(--s3); line-height: 1.35; }
+.tray__ask a { color: #fff; }
+.tray__ask .actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.foot__legal button, .foot__legal a[data-consent-settings] { color: var(--bone-dim); }

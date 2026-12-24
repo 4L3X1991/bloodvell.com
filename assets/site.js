@@ -176,10 +176,7 @@
   const frame = document.getElementById('tray-frame');
   const title = document.getElementById('tray-title');
   let lastTrigger = null;
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.btn--play');
-    if (!btn) return;
-    lastTrigger = btn;
+  const load = (btn) => {
     const iframe = document.createElement('iframe');
     iframe.src = btn.dataset.embed;
     iframe.height = btn.dataset.height || '175';
@@ -189,7 +186,34 @@
     frame.replaceChildren(iframe);
     title.textContent = btn.dataset.title;
     tray.hidden = false;
+  };
+  // Ohne Einwilligung: erst fragen, im Player-Fenster, nichts wird geladen
+  const askConsent = (btn) => {
+    const C = window.BVConsent;
+    const prov = C ? C.provider(btn.dataset.embed) : 'Apple Music / SoundCloud';
+    const box = document.createElement('div');
+    box.className = 'tray__ask';
+    box.innerHTML = `<p><span lang="en">This song plays via ${prov}. Loading the player sends your IP address and device data to ${prov}, which may set cookies and analyse usage, possibly in the USA. <a href="datenschutz/">Privacy</a></span><span lang="de">Dieser Song läuft über ${prov}. Beim Laden des Players gehen deine IP-Adresse und Geräteinfos an ${prov}; der Anbieter kann Cookies setzen und die Nutzung auswerten, ggf. auch in den USA. <a href="datenschutz/">Datenschutz</a></span></p>
+      <div class="actions"><button type="button" class="btn" data-ask="once"><span lang="en">Load once</span><span lang="de">Einmal laden</span></button><button type="button" class="btn" data-ask="always"><span lang="en">Always allow players</span><span lang="de">Player immer erlauben</span></button></div>`;
+    box.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-ask]');
+      if (!b) return;
+      if (b.dataset.ask === 'always' && C) C.set(true);
+      load(btn);
+    });
+    frame.replaceChildren(box);
+    title.textContent = btn.dataset.title;
+    tray.hidden = false;
+    box.querySelector('[data-ask="once"]').focus({ preventScroll: true });
+  };
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn--play');
+    if (!btn) return;
+    lastTrigger = btn;
+    if (window.BVConsent && window.BVConsent.get() === true) load(btn); else askConsent(btn);
   });
+  // Widerruf: offenen Player sofort schließen
+  window.BVConsent?.onChange((ok) => { if (!ok && frame.querySelector('iframe')) { frame.replaceChildren(); tray.hidden = true; } });
   document.getElementById('tray-close').addEventListener('click', () => {
     frame.replaceChildren();
     tray.hidden = true;

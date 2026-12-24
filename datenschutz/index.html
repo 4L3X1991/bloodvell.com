@@ -8,13 +8,29 @@
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="bv-base" content="../">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <main class="page">
 <a class="page__back" href="../">← bloodvell.com</a>
 <h1>Datenschutz</h1>
-<p>Kurz gesagt: Diese Seite selbst setzt keine Cookies, nutzt kein Tracking und keine Analyse-Tools. Musik-Player externer Dienste laden erst, wenn du auf „Play“ klickst.</p>
+<p>Kurz gesagt: Diese Seite selbst setzt keine Cookies, nutzt kein Tracking und keine Analyse-Tools. Musik-Player externer Dienste werden nur mit deiner Einwilligung geladen.</p>
+
+<div class="box" id="my-settings">
+  <p><strong>Deine Einstellung für externe Musik-Player:</strong> <span id="cs-state">noch nicht entschieden</span></p>
+  <div class="actions"><button type="button" class="btn" id="cs-deny">Ablehnen / widerrufen</button><button type="button" class="btn" id="cs-allow">Erlauben</button></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const C = window.BVConsent, st = document.getElementById('cs-state');
+  if (!C) { st.textContent = 'nicht verfügbar (JavaScript aus) – es wird dann auch kein Player geladen'; return; }
+  const show = () => { const v = C.get(); st.textContent = v === null ? 'noch nicht entschieden' : v ? 'erlaubt' : 'abgelehnt'; };
+  document.getElementById('cs-allow').addEventListener('click', () => { C.set(true); show(); });
+  document.getElementById('cs-deny').addEventListener('click', () => { C.set(false); show(); });
+  C.onChange(show); show();
+});
+</script>
 
 <h2>1. Verantwortlicher</h2>
 <p><span class="todo">[Vor- und Nachname]</span>, <span class="todo">[Straße und Hausnummer]</span>, <span class="todo">[PLZ Ort]</span><br>
@@ -27,10 +43,10 @@ E-Mail: <span class="todo">[E-Mail-Adresse]</span></p>
 <p>Schriften, Cover und Sounds liegen direkt auf diesem Server. Es werden keine Schriften von Google oder anderen Anbietern nachgeladen.</p>
 
 <h2>4. Speicherung im Browser</h2>
-<p>Die Seite merkt sich in deinem Browser (Local Storage) nur: die gewählte Sprache, ob der Ton an oder aus ist, ob du die geheime Karte freigeschaltet hast und ob bzw. wann du den „Spielstand“ gespeichert hast. Diese Einträge werden erst angelegt, wenn du die jeweilige Funktion benutzt, verlassen dein Gerät nicht und bleiben, bis du sie in den Browser-Einstellungen löschst. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für die von dir gewünschte Funktion).</p>
+<p>Die Seite merkt sich in deinem Browser (Local Storage) nur: deine Entscheidung zu externen Musik-Playern (erlaubt/abgelehnt, mit Zeitpunkt), die gewählte Sprache, ob der Ton an oder aus ist, ob du die geheime Karte freigeschaltet hast und ob bzw. wann du den „Spielstand“ gespeichert hast. Diese Einträge werden erst angelegt, wenn du die jeweilige Funktion benutzt, verlassen dein Gerät nicht und bleiben, bis du sie in den Browser-Einstellungen löschst. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für die von dir gewünschte Funktion).</p>
 
 <h2>5. Musik-Player von Apple Music und SoundCloud</h2>
-<p>Die Player werden erst geladen, wenn du bei einem Song auf „Play“ bzw. „Abspielen“ klickst. Erst dann stellt dein Browser eine Verbindung zu Apple (Apple Distribution International Ltd., Hollyhill Industrial Estate, Cork, Irland) bzw. SoundCloud (SoundCloud Global Limited &amp; Co. KG, Rheinsberger Str. 76/77, 10115 Berlin) her und überträgt dabei u. a. deine IP-Adresse und Geräteinformationen. Die Anbieter können Cookies und ähnliche Speicher setzen, Nutzungs- und Gerätedaten zu Statistik- und Sicherheitszwecken erheben (z. B. Bot-Erkennung bei SoundCloud), sie ggf. mit einem bestehenden Konto verknüpfen und Daten auch an verbundene Unternehmen oder Dienstleister in den USA übermitteln. Für den Abruf und die Übermittlung an den Anbieter sind wir mit diesem gemeinsam verantwortlich (EuGH, C-40/17); für die weitere Verarbeitung ist allein der Anbieter verantwortlich. Bevor du klickst, weist ein Hinweis direkt bei den Play-Buttons darauf hin. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Deine Einwilligung kannst du jederzeit widerrufen, indem du den Player schließt; bereits gesetzte Cookies der Anbieter kannst du in deinem Browser löschen. Mehr: <a href="https://www.apple.com/de/legal/privacy/">Apple</a>, <a href="https://soundcloud.com/pages/privacy">SoundCloud</a>.</p>
+<p>Beim ersten Besuch fragt dich ein Hinweis, ob externe Musik-Player geladen werden dürfen; „Ablehnen“ und „Erlauben“ sind gleichwertig, und die Seite ist in beiden Fällen voll nutzbar. Hast du abgelehnt oder noch nicht entschieden, fragt die Seite beim Klick auf „Abspielen“ erneut, und du kannst den Player einmalig laden. Ohne Einwilligung wird kein Player geladen. Erst nach deiner Einwilligung stellt dein Browser eine Verbindung zu Apple (Apple Distribution International Ltd., Hollyhill Industrial Estate, Cork, Irland) bzw. SoundCloud (SoundCloud Global Limited &amp; Co. KG, Rheinsberger Str. 76/77, 10115 Berlin) her und überträgt dabei u. a. deine IP-Adresse und Geräteinformationen. Die Anbieter können Cookies und ähnliche Speicher setzen, Nutzungs- und Gerätedaten zu Statistik- und Sicherheitszwecken erheben (z. B. Bot-Erkennung bei SoundCloud), sie ggf. mit einem bestehenden Konto verknüpfen und Daten auch an verbundene Unternehmen oder Dienstleister in den USA übermitteln. Für den Abruf und die Übermittlung an den Anbieter sind wir mit diesem gemeinsam verantwortlich (EuGH, C-40/17); für die weitere Verarbeitung ist allein der Anbieter verantwortlich. Bevor du klickst, weist ein Hinweis direkt bei den Play-Buttons darauf hin. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Deine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen: über „Datenschutz-Einstellungen“ unten auf jeder Seite oder oben auf dieser Seite. Ein geöffneter Player wird dabei sofort geschlossen. Bereits gesetzte Cookies der Anbieter kannst du in deinem Browser löschen. Mehr: <a href="https://www.apple.com/de/legal/privacy/">Apple</a>, <a href="https://soundcloud.com/pages/privacy">SoundCloud</a>.</p>
 
 <h2>6. Links zu Musikdiensten und Social Media</h2>
 <p>Links zu Spotify, Apple Music, Deezer, Amazon Music oder SoundCloud sind normale Links. Daten werden erst übertragen, wenn du sie anklickst und die Seite des jeweiligen Anbieters öffnest.</p>
@@ -50,8 +66,9 @@ E-Mail: <span class="todo">[E-Mail-Adresse]</span></p>
 
 </main>
 <footer class="foot" style="padding-bottom:var(--s6)">
-  <nav class="foot__legal" aria-label="Rechtliches"><a href="../presse/">Pressekit</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></nav>
+  <nav class="foot__legal" aria-label="Rechtliches"><a href="../presse/">Pressekit</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><a href="#" data-consent-settings>Datenschutz-Einstellungen</a></nav>
   <p class="foot__label-gag">℗ Bloody Valley Records</p>
 </footer>
+<script src="../assets/consent.js" defer></script>
 </body>
 </html>
