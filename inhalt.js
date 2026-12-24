@@ -128,6 +128,7 @@ window.BLOODVELL = {
       farbe: "#5a564c",
       datum: "2026-09-03",
       laenge: "6:53",                // alle 3 Tracks zusammen
+      songs: ["burn my blunt", "dungeon in my town", "end of the night"],  // nur bei EPs/Alben
       feat: "feat. TELARAN & KruddTheGuru",
       typ_en: "Ritual / 3 Tracks", typ_de: "Ritual / 3 Tracks",
       text_en: "Bedauern in German, сожаление in Russian, regret in any language. Draw three cards: burn my blunt, dungeon in my town, end of the night.",

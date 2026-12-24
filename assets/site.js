@@ -59,6 +59,7 @@
     const [lEn, lDe] = dateLong(parseDate(n.datum));
     const fEn = n.format_en || 'Single', fDe = n.format_de || fEn;
     const nLinks = Object.entries(n.links || {}).slice(0, 2).map(([name, url]) => `<a class="btn" href="${esc(url)}">${esc(name)}</a>`).join('\n      ');
+    document.getElementById('neu').style.setProperty('--cover', `url("${new URL(coverSrc(n.cover, 480), location.href)}")`);
     document.getElementById('neu').insertAdjacentHTML('beforeend', `
   <img class="neu__cover" src="${esc(coverSrc(n.cover, 960))}" ${coverSet(n.cover)}
        sizes="(min-width: 900px) 460px, 88vw" width="960" height="960"
@@ -71,7 +72,6 @@
       ${n.player ? playBtn(n) : ''}
       ${nLinks}
     </div>
-    <p class="consent"><span lang="en">“Play” loads Apple Music’s player and sends data to Apple. <a href="datenschutz/">Privacy</a></span><span lang="de">„Abspielen“ lädt den Player von Apple Music und überträgt Daten an Apple. <a href="datenschutz/">Datenschutz</a></span></p>
   </div>`);
 
     // Deck-Zeitraum im Untertitel
@@ -81,8 +81,13 @@
       s.textContent = s.lang === 'de' ? `Alle Releases von ${firstYear} bis heute. Tipp eine Karte an, um sie umzudrehen.` : `Every release from ${firstYear} until now. Tap a card to flip it.`;
     });
 
-    document.querySelector('.crew__list').innerHTML = (data.crew || [])
-      .map((c) => `<div><dt>${esc(c.name)}</dt><dd>${esc(c.tracks)}</dd></div>`).join('');
+    // Crew: zu jedem Namen die Cover der gemeinsamen Tracks
+    const coverOf = (name) => rel.find((r) => name === r.titel && !r.zusatz || name === `${r.titel} (${r.zusatz})` || (r.songs || []).includes(name));
+    document.querySelector('.crew__list').innerHTML = (data.crew || []).map((c) => {
+      const cov = [...new Set(String(c.tracks).split(/,\s*/).map(coverOf).filter(Boolean))];
+      const pics = cov.length ? `<dd class="crew__covers" aria-hidden="true">${cov.map((r) => `<img src="${esc(coverSrc(r.cover, 480))}" width="96" height="96" loading="lazy" alt="">`).join('')}</dd>` : '';
+      return `<div><dt>${esc(c.name)}</dt><dd>${esc(c.tracks)}</dd>${pics}</div>`;
+    }).join('');
     document.querySelector('.foot__links').innerHTML = Object.entries(data.profile || {})
       .map(([name, url]) => `<li><a href="${esc(url)}">${esc(name)}</a></li>`).join('');
   }

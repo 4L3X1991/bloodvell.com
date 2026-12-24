@@ -32,6 +32,37 @@
     reveals.forEach((el) => io.observe(el));
   }
 
+  /* ---------- Trailer: großer Startknopf statt winziger Leiste ---------- */
+  const tv = document.getElementById('trailer-video'), tp = document.getElementById('trailer-play');
+  if (tv && tp) {
+    tv.controls = false; tp.hidden = false;
+    tp.addEventListener('click', () => { tv.play().catch(() => {}); });
+    tv.addEventListener('play', () => { tp.hidden = true; tv.controls = true; });
+    tv.addEventListener('ended', () => { tv.controls = false; tp.hidden = false; tv.load(); });
+  }
+
+  /* ---------- Raumlicht: das Deck nimmt die Farbe der aktiven Karte an ---------- */
+  const deckEl = document.getElementById('deck'), listEl = document.getElementById('cards'), count = document.getElementById('deck-count');
+  let active = null;
+  const light = (card) => {
+    if (!card || card === active) return;
+    active = card;
+    deckEl.style.setProperty('--room', card.style.getPropertyValue('--tone'));
+    const all = [...listEl.querySelectorAll('.card:not([hidden])')];
+    if (count) count.innerHTML = all.map((c) => `<i${c === card ? ' class="on"' : ''}></i>`).join('');
+  };
+  if (deckEl && listEl) {
+    light(listEl.querySelector('.card:not([hidden])'));
+    listEl.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') light(e.target.closest('.card')); });
+    listEl.addEventListener('focusin', (e) => light(e.target.closest('.card')));
+    listEl.addEventListener('scroll', () => {
+      const mid = listEl.getBoundingClientRect().left + listEl.clientWidth / 2;
+      let best = null, dist = 1e9;
+      listEl.querySelectorAll('.card:not([hidden])').forEach((c) => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < dist) { dist = d; best = c; } });
+      light(best);
+    }, { passive: true });
+  }
+
   /* ---------- Karten austeilen: der große Moment im Deck ---------- */
   function deal(deck) {
     const cards = [...deck.querySelectorAll('.card:not([hidden])')];

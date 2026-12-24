@@ -33,6 +33,7 @@
 
 <!-- Startbildschirm -->
 <header class="boot" id="start">
+  <canvas class="boot__valley" id="valley" aria-hidden="true"></canvas>
   <div class="crt" aria-hidden="true"><i class="crt__noise"></i><i class="crt__roll"></i></div>
   <h1 class="boot__title" data-text="Bloodvell">Bloodvell</h1>
   <p class="boot__sub"><span lang="en">Rap from the dungeon since 2021</span><span lang="de">Rap aus dem Dungeon seit 2021</span></p>
@@ -50,17 +51,22 @@
 
 <!-- Trailer -->
 <section class="reveal trailer" id="trailer" aria-labelledby="trailer-title">
-  <h2 id="trailer-title" class="h2">Trailer <span class="explicit" title="Explicit">E</span></h2>
-  <video class="trailer__video" controls preload="none" playsinline poster="assets/trailer-poster.jpg">
-    <source src="assets/trailer.mp4" type="video/mp4">
-  </video>
+  <div class="trailer__text">
+    <h2 id="trailer-title" class="h2">Trailer <span class="explicit" title="Explicit">E</span></h2>
+    <p><span lang="en">Some nights you can't sleep. 35 seconds, explicit, best with sound.</span><span lang="de">Manche Nächte schläfst du nicht. 35 Sekunden, explizit, am besten mit Ton.</span></p>
+  </div>
+  <div class="trailer__screen">
+    <video class="trailer__video" id="trailer-video" controls preload="none" playsinline poster="assets/trailer-poster.jpg">
+      <source src="assets/trailer.mp4" type="video/mp4">
+    </video>
+    <button class="trailer__play" id="trailer-play" type="button" hidden><i aria-hidden="true"></i><span lang="en">Watch trailer</span><span lang="de">Trailer ansehen</span></button>
+  </div>
 </section>
 
 <!-- Kartendeck -->
 <section class="reveal deck" id="deck" aria-labelledby="deck-title">
   <div class="deck__head">
     <h2 id="deck-title" class="h2"><span lang="en">The Deck</span><span lang="de">Das Deck</span></h2>
-    <p class="consent"><span lang="en">“Play” loads the Apple Music or SoundCloud player. Your IP address and device data then go to that provider, which may set cookies and analyse usage (possibly in the USA). <a href="datenschutz/">Privacy</a></span><span lang="de">„Abspielen“ lädt den Player von Apple Music bzw. SoundCloud. Dabei gehen deine IP-Adresse und Geräteinfos an den Anbieter, der Cookies setzen und die Nutzung auswerten kann (ggf. auch in den USA). <a href="datenschutz/">Datenschutz</a></span></p>
     <p class="deck__lede"><span lang="en">Every release from 2023 until now. Tap a card to flip it.</span><span lang="de">Alle Releases von 2023 bis heute. Tipp eine Karte an, um sie umzudrehen.</span> <span class="swipe-hint" lang="en">Swipe sideways to browse.</span><span class="swipe-hint" lang="de">Zum Blättern seitlich wischen.</span></p>
   </div>
 
@@ -87,6 +93,7 @@
 
   </ol>
 
+  <p class="deck__count" id="deck-count" aria-hidden="true"></p>
   <p class="deck__archive"><span lang="en">Older tracks like “Navy Blue Dance” and “SWORD MAN” live on</span><span lang="de">Ältere Tracks wie „Navy Blue Dance“ und „SWORD MAN“ liegen auf</span> <a href="https://soundcloud.com/bloodvell">SoundCloud</a>.</p>
 </section>
 
@@ -118,7 +125,7 @@
        alt="Hand-drawn ATLANTIS cover: TELARAN and Bloodvell as anime characters among snakes, flames and skulls">
   <div class="art__text">
     <h2 id="art-title" class="h2">Artwork by Bloodvell</h2>
-    <p><span lang="en">The ATLANTIS cover is drawn by hand: TELARAN on the left, Bloodvell on the right, snakes, flames and skulls in between. There's room here for more drawings.</span><span lang="de">Das Cover von ATLANTIS ist von Hand gezeichnet: TELARAN links, Bloodvell rechts, dazwischen Schlangen, Flammen und Totenköpfe. Hier ist Platz für weitere Zeichnungen.</span></p>
+    <p><span lang="en">The ATLANTIS cover is drawn by hand: TELARAN on the left, Bloodvell on the right, snakes, flames and skulls in between.</span><span lang="de">Das Cover von ATLANTIS ist von Hand gezeichnet: TELARAN links, Bloodvell rechts, dazwischen Schlangen, Flammen und Totenköpfe.</span></p>
   </div>
 </section>
 
@@ -150,6 +157,7 @@
 </main>
 
 <footer class="foot">
+  <p class="foot__word" aria-hidden="true">Bloodvell</p>
   <p class="foot__label"><span lang="en">Listen to Bloodvell everywhere</span><span lang="de">Bloodvell überall hören</span></p>
   <ul class="foot__links"><!-- aus inhalt.js --></ul>
   <noscript><p class="foot__label"><a href="https://soundcloud.com/bloodvell">SoundCloud</a> · <a href="https://music.apple.com/de/artist/bloodvell/1497466190">Apple Music</a></p></noscript>
@@ -173,6 +181,7 @@
 <script src="assets/consent.js" defer></script>
 <script src="inhalt.js" defer></script>
 <script src="assets/site.js" defer></script>
+<script src="assets/valley.js" defer></script>
 <script src="assets/fx.js" defer></script>
 </body>
 </html>
