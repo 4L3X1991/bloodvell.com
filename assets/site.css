@@ -662,3 +662,11 @@ html[data-lang="en"] .hud__en, html[data-lang="de"] .hud__de { opacity: 1; text-
 .tray__ask a { color: #fff; }
 .tray__ask .actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
 .foot__legal button, .foot__legal a[data-consent-settings] { color: var(--bone-dim); }
+/* Einwilligung im Querformat / kleinen Höhen: kompakt, nie bildschirmfüllend */
+.consent-bar { max-height: 70svh; overflow-y: auto; }
+@media (max-height: 560px) {
+  .consent-bar { max-width: none; padding: var(--s2) var(--s3); display: grid; grid-template-columns: 1fr auto; gap: var(--s2) var(--s3); align-items: center; }
+  .consent-bar__text { font-size: .85rem; margin: 0; grid-row: span 2; }
+  .consent-bar__label { display: none; }
+  .consent-bar__actions .btn { min-height: 44px; }
+}
