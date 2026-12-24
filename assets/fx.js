@@ -1,0 +1,108 @@
+/* BLOODVELL – Bewegung & Effekte (v2)
+   Alles hier ist Zusatz: ohne diese Datei funktioniert die Seite genauso.
+   Bei "Bewegung reduzieren" im Betriebssystem bleibt alles still. */
+(() => {
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  root.classList.add('fx');
+  if (calm) root.classList.add('fx--calm');
+
+  /* ---------- Kontakt-Button und Statistik aus inhalt.js ---------- */
+  const data = window.BLOODVELL || {};
+  const mail = data.kontakt && data.kontakt.email;
+  const cbtn = document.getElementById('contact-btn');
+  if (cbtn && mail) { cbtn.href = 'mailto:' + mail + '?subject=Booking%20%2F%20Feature%20%E2%80%93%20Bloodvell'; cbtn.hidden = false; }
+  const st = document.getElementById('stat-releases');
+  if (st && Array.isArray(data.releases)) st.textContent = String(data.releases.length);
+
+  /* ---------- Abschnitte einblenden (einmal pro Abschnitt) ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if (calm || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        if (e.target.id === 'deck') deal(e.target);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- Karten austeilen: der große Moment im Deck ---------- */
+  function deal(deck) {
+    const cards = [...deck.querySelectorAll('.card:not([hidden])')];
+    cards.forEach((c, i) => {
+      c.style.setProperty('--deal-delay', `${i * 70}ms`);
+      c.classList.add('is-dealt');
+    });
+  }
+  if (calm) document.querySelectorAll('.card').forEach((c) => c.classList.add('is-dealt'));
+
+  /* ---------- Holo-Folie + 3D-Neigung (nur Maus) ---------- */
+  if (fine && !calm) {
+    const bind = (el, max) => {
+      let raf = 0, px = 0.5, py = 0.5;
+      const paint = () => {
+        raf = 0;
+        el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        el.style.setProperty('--rx', ((0.5 - py) * max).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', ((px - 0.5) * max).toFixed(2) + 'deg');
+      };
+      el.addEventListener('pointermove', (ev) => {
+        const r = el.getBoundingClientRect();
+        px = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+        py = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+        el.classList.add('is-tilting');
+        if (!raf) raf = requestAnimationFrame(paint);
+      });
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
+    };
+    const watch = () => document.querySelectorAll('.card:not([data-fx]), .neu__cover:not([data-fx])').forEach((el) => {
+      el.dataset.fx = '1';
+      bind(el, el.classList.contains('card') ? 14 : 8);
+    });
+    watch();
+    // geheime Karte erscheint später
+    new MutationObserver(watch).observe(document.getElementById('cards') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  /* ---------- Fortschrittsbalken: "Loading" beim Scrollen ---------- */
+  const bar = document.createElement('div');
+  bar.className = 'loadbar'; bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<span></span>';
+  document.body.appendChild(bar);
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+      root.classList.toggle('is-scrolled', scrollY > innerHeight * 0.6);
+      ticking = false;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Startbildschirm: Parallax des Logos ---------- */
+  if (fine && !calm) {
+    const boot = document.querySelector('.boot');
+    const logo = document.querySelector('.boot__logo');
+    if (boot && logo) {
+      boot.addEventListener('pointermove', (ev) => {
+        const x = ev.clientX / innerWidth - 0.5, y = ev.clientY / innerHeight - 0.5;
+        logo.style.setProperty('--lx', (x * 18).toFixed(1) + 'px');
+        logo.style.setProperty('--ly', (y * 12).toFixed(1) + 'px');
+      });
+    }
+  }
+})();

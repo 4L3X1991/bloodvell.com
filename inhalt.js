@@ -173,6 +173,11 @@ window.BLOODVELL = {
     { name: "CRI$TIAN", tracks: "SWORD MAN" },
   ],
 
+  // Kontakt für Booking & Features. Leer lassen = Button wird nicht angezeigt.
+  kontakt: {
+    email: "",                       // z. B. "booking@bloodvell.com"
+  },
+
   // Profile ganz unten auf der Seite
   profile: {
     "Apple Music": "https://music.apple.com/de/artist/bloodvell/1497466190",

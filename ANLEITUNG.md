@@ -131,6 +131,25 @@ Empfohlen: In GitHub unter **Settings (Profil) → Pages → Add a domain** bloo
 
 ---
 
+## Neu in Version 2
+
+| Datei / Ordner | Inhalt |
+| --- | --- |
+| `assets/fx.js` | Bewegung: Startbildschirm, Karten austeilen, 3D-Neigung, Holo-Folie, Ladebalken. Ohne diese Datei läuft die Seite genauso, nur ruhiger. |
+| `presse/` | Pressekit: Kurzbio, Logo und Cover zum Download |
+| `impressum/` | Impressum (Pflicht!) |
+| `datenschutz/` | Datenschutzerklärung |
+| `404.html` | „Game Over“-Seite für falsche Adressen |
+| `robots.txt`, `sitemap.xml` | für Google |
+
+### Kontakt-Button
+In `inhalt.js` bei `kontakt` die E-Mail eintragen, z. B. `email: "booking@bloodvell.com"`. Ist das Feld leer, wird der Button „Booking & Features“ nicht angezeigt.
+
+### Impressum und Datenschutz
+In `impressum/index.html` und `datenschutz/index.html` sind alle Stellen, die ausgefüllt werden müssen, rot markiert, z. B. `[Vor- und Nachname]`. **Die Seite darf erst ohne rote Platzhalter online sein.** Bei Änderungen am Angebot (z. B. Shop, Newsletter, neue eingebettete Dienste) muss die Datenschutzerklärung angepasst werden.
+
+---
+
 ## Lokal ansehen (optional)
 
 Ordner öffnen und `index.html` doppelklicken. Fast alles funktioniert so; die Musik-Player brauchen eine Internetverbindung.
