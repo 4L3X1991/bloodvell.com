@@ -567,7 +567,7 @@ html[data-lang="en"] .hud__en, html[data-lang="de"] .hud__de { opacity: 1; text-
 
 /* ---------- Loading-Balken oben ---------- */
 .loadbar { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 46; pointer-events: none; }
-.loadbar span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--blood), var(--gold), var(--glitch)); }
+.loadbar span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #5a0c12, var(--blood), var(--bone)); }
 
 /* ---------- Spielerprofil (About) ---------- */
 .about { padding: var(--s6) var(--s3) var(--s6); max-width: 68rem; margin: 0 auto; }
@@ -639,3 +639,10 @@ html[data-lang="en"] .hud__en, html[data-lang="de"] .hud__de { opacity: 1; text-
 .deck__archive a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
 .skip { min-height: 44px; }
 .trailer__video { width: min(100%, 26rem, calc(86svh * 9 / 16)); height: auto; }
+/* Datenschutz-Hinweis bei Play */
+.consent { font-size: .95rem; line-height: 1.35; color: var(--bone-dim); max-width: 36rem; margin: var(--s3) 0 0; }
+.consent a { color: var(--bone); display: inline-block; padding: 12px 0; margin: -12px 0; }
+.deck .consent { margin: 0 0 var(--s2); }
+.page .box { border: 2px solid var(--gold); padding: var(--s3); }
+
+.explicit { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; font: 400 .5em/1 var(--f-text); background: var(--bone); color: #000; vertical-align: middle; margin-left: .3em; border-radius: 2px; }

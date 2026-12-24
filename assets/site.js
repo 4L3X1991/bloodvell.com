@@ -71,6 +71,7 @@
       ${n.player ? playBtn(n) : ''}
       ${nLinks}
     </div>
+    <p class="consent"><span lang="en">“Play” loads Apple Music’s player and sends data to Apple. <a href="datenschutz/">Privacy</a></span><span lang="de">„Abspielen“ lädt den Player von Apple Music und überträgt Daten an Apple. <a href="datenschutz/">Datenschutz</a></span></p>
   </div>`);
 
     // Deck-Zeitraum im Untertitel
@@ -253,13 +254,15 @@
     setTimeout(() => {
       saving.hidden = true;
       done.hidden = false;
-      store.set('bv-save', new Date().toISOString());
+      if (!noStore) store.set('bv-save', new Date().toISOString());
       play('saved');
     }, reduce ? 300 : 2600);
   });
+  let noStore = false;
   document.getElementById('mc-no').addEventListener('click', () => {
     if (!lost.hidden) {
-      // zweites Nein: trotzdem gespeichert.
+      // zweites Nein: Gag-Animation wie beim Speichern, aber es wird nichts gespeichert.
+      noStore = true;
       document.getElementById('mc-yes').click();
       return;
     }

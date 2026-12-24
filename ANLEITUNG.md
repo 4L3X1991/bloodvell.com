@@ -153,3 +153,9 @@ In `impressum/index.html` und `datenschutz/index.html` sind alle Stellen, die au
 ## Lokal ansehen (optional)
 
 Ordner öffnen und `index.html` doppelklicken. Fast alles funktioniert so; die Musik-Player brauchen eine Internetverbindung.
+
+### Rechtlich wichtig (Ergebnis der Prüfung, Dezember 2026)
+- Das **B-Logo mit dem farbigen Ring** (aus dem WWWW-Cover) ähnelt stark dem PlayStation-Logo. Auf dem Cover ist es Teil des Kunstwerks. **Auf der Website, im Pressekit, im Trailer oder auf Merch nicht als eigenes Logo verwenden** – dafür gibt es den Fraktur-Schriftzug (`presse/bloodvell-schriftzug.png`).
+- Nirgends „PlayStation“, „PS1“, „Sony“, „Yu-Gi-Oh!“ oder „Konami“ schreiben.
+- Neue eingebettete Dienste (z. B. YouTube) nur mit Hinweis vor dem Laden und Ergänzung in der Datenschutzerklärung.
+- Schriftlizenzen: `assets/fonts/OFL-*.txt` gehören zu den Schriften und bleiben im Ordner.
