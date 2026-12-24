@@ -75,18 +75,45 @@
     new MutationObserver(watch).observe(document.getElementById('cards') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   }
 
+  /* ---------- Handy: Holo-Glanz folgt dem Wischen durchs Deck ---------- */
+  const strip = document.getElementById('cards');
+  if (strip && !fine && !calm) {
+    let raf2 = 0;
+    const shine = () => {
+      raf2 = 0;
+      const mid = innerWidth / 2;
+      strip.querySelectorAll('.card:not([hidden])').forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const d = ((r.left + r.width / 2) - mid) / r.width;      // -1 … 1 um die Mitte
+        const k = Math.max(0, 1 - Math.abs(d));
+        c.style.setProperty('--mx', (50 - d * 60).toFixed(1) + '%');
+        c.style.setProperty('--my', (35 + d * 20).toFixed(1) + '%');
+        c.style.setProperty('--focus', k.toFixed(3));
+      });
+    };
+    const kick = () => { if (!raf2) raf2 = requestAnimationFrame(shine); };
+    strip.addEventListener('scroll', kick, { passive: true });
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    root.classList.add('fx--touch');
+    kick();
+  }
+
   /* ---------- Fortschrittsbalken: "Loading" beim Scrollen ---------- */
   const bar = document.createElement('div');
   bar.className = 'loadbar'; bar.setAttribute('aria-hidden', 'true');
   bar.innerHTML = '<span></span>';
   document.body.appendChild(bar);
-  let ticking = false;
+  let ticking = false, lastY = scrollY;
   const onScroll = () => {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => {
       const max = document.documentElement.scrollHeight - innerHeight;
       bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
       root.classList.toggle('is-scrolled', scrollY > innerHeight * 0.6);
+      // Schalter oben: beim Runterscrollen weg, beim Hochscrollen wieder da
+      const y = scrollY;
+      if (Math.abs(y - lastY) > 6) { root.classList.toggle('hud-away', y > lastY && y > 200); lastY = y; }
       ticking = false;
     });
   };

@@ -604,3 +604,34 @@ html[data-lang="en"] .hud__en, html[data-lang="de"] .hud__de { opacity: 1; text-
   .crt__noise, .crt__roll { display: none; }
   .loadbar { display: none; }
 }
+
+/* =====================================================================
+   v2 – Handy zuerst
+   ===================================================================== */
+/* Holo-Glanz beim Wischen: die Karte in der Mitte leuchtet */
+.fx--touch .card__front::before { opacity: calc(var(--focus, 0) * .9); transition: none; }
+.fx--touch:not(.fx--calm) .card.is-dealt { transform: scale(calc(.94 + var(--focus, 0) * .06)); transition: opacity .5s ease var(--deal-delay, 0ms), transform .15s linear; }
+.fx--touch .card.is-flipped .card__front::before { opacity: 0; }
+
+@media (max-width: 559px) {
+  /* Schalter oben kleiner, damit sie keine Überschriften verdecken */
+  .hud { top: max(var(--s2), env(safe-area-inset-top)); right: var(--s2); gap: var(--s1); }
+  .hud__btn { font-size: 1rem; padding: 0 var(--s2); background: rgba(0,0,0,.85); }
+  .boot { padding-top: 5rem; }
+  .boot__logo { width: 6.5rem; }
+  .neu { padding: var(--s6) var(--s3); gap: var(--s4); }
+  .neu .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .neu .actions .btn--play { grid-column: 1 / -1; min-height: 52px; font-size: var(--step-1); }
+  .deck { padding-top: var(--s5); }
+  .card { flex-basis: min(80vw, 20rem); }
+  .about { padding: var(--s5) var(--s3); }
+  .about__bio p { font-size: var(--step-0); }
+  .about__actions { display: grid; }
+  .art, .crew, .mc { padding-top: var(--s5); padding-bottom: var(--s5); }
+  .foot { padding-bottom: calc(var(--s5) + 9rem); }
+  .trailer__video { aspect-ratio: 9 / 16; max-height: 82svh; margin: 0 auto; display: block; width: auto; max-width: 100%; }
+}
+/* Trailer im Hochformat: auf dem Computer mittig und nicht riesig */
+.trailer__video { aspect-ratio: 9 / 16; width: min(100%, 26rem); max-height: 86vh; display: block; margin: 0 auto; object-fit: cover; }
+.hud { transition: transform .3s ease, opacity .3s ease; }
+.hud-away .hud:not(:focus-within) { transform: translateY(-140%); opacity: 0; }

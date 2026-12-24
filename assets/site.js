@@ -259,7 +259,7 @@
   });
   document.getElementById('mc-no').addEventListener('click', () => {
     if (!lost.hidden) {
-      // zweites Nein: trotzdem gespeichert. Ist ja Weihnachten.
+      // zweites Nein: trotzdem gespeichert.
       document.getElementById('mc-yes').click();
       return;
     }
