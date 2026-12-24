@@ -635,3 +635,7 @@ html[data-lang="en"] .hud__en, html[data-lang="de"] .hud__de { opacity: 1; text-
 .trailer__video { aspect-ratio: 9 / 16; width: min(100%, 26rem); max-height: 86vh; display: block; margin: 0 auto; object-fit: cover; }
 .hud { transition: transform .3s ease, opacity .3s ease; }
 .hud-away .hud:not(:focus-within) { transform: translateY(-140%); opacity: 0; }
+/* QA: Tippflächen und Trailer im Querformat */
+.deck__archive a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
+.skip { min-height: 44px; }
+.trailer__video { width: min(100%, 26rem, calc(86svh * 9 / 16)); height: auto; }
