@@ -859,3 +859,6 @@ body:has(.tray:not([hidden])) .foot { padding-bottom: calc(var(--s6) + 14rem); }
 .trailer__text p, .deck__lede, .deck__archive, .about__bio p, .art__text p, .crew__list dd, .foot__label, .foot__cheat { text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.6); }
 .trailer .h2, .deck .h2, .about .h2, .art .h2, .crew .h2, .foot__word { text-shadow: 0 2px 18px rgba(0,0,0,.75); }
 .boot__title { grid-row: 1; align-self: start; }
+/* Schriftzug bleibt auch vor dem hellen Mond klar lesbar */
+.boot__title { filter: drop-shadow(0 3px 10px rgba(30,0,8,.85)) drop-shadow(0 0 26px rgba(30,0,8,.55)); }
+.boot__sub { text-shadow: 0 1px 2px #1a0206, 0 0 6px #1a0206, 0 0 14px #1a0206, 0 0 22px #1a0206; }
