@@ -11,17 +11,19 @@
 <meta property="og:description" content="New single: this is not OKAY. Every release as a deck of cards.">
 <meta property="og:url" content="https://bloodvell.com/">
 <link rel="canonical" href="https://bloodvell.com/">
-<meta property="og:image" content="https://bloodvell.com/assets/og.jpg">
+<meta property="og:image" content="https://bloodvell.com/assets/og.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preload" href="assets/fonts/unifrakturcook-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script>try{var l=localStorage.getItem('bv-lang');if(l==='de'||l==='en'){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){}</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicGroup","name":"Bloodvell","url":"https://bloodvell.com/","genre":["Hip-Hop","Rap"],"image":"https://bloodvell.com/assets/og.jpg","sameAs":["https://music.apple.com/de/artist/bloodvell/1497466190","https://soundcloud.com/bloodvell"]}
+{"@context":"https://schema.org","@type":"MusicGroup","name":"Bloodvell","url":"https://bloodvell.com/","genre":["Hip-Hop","Rap"],"image":"https://bloodvell.com/assets/og.jpg?v=7","sameAs":["https://music.apple.com/de/artist/bloodvell/1497466190","https://soundcloud.com/bloodvell"]}
 </script>
 </head>
 <body>
@@ -33,9 +35,10 @@
 
 <!-- Startbildschirm -->
 <header class="boot" id="start">
-  <picture aria-hidden="true"><source media="(min-aspect-ratio: 1/1)" srcset="assets/world/start-d.webp?v=5"><img class="boot__world" src="assets/world/start-m.webp?v=5" width="720" height="1280" alt="" fetchpriority="high"></picture>
+  <picture aria-hidden="true"><source media="(min-aspect-ratio: 1/1)" srcset="assets/world/start-d.webp?v=7"><img class="boot__world" src="assets/world/start-m.webp?v=7" width="720" height="1280" alt="" fetchpriority="high"></picture>
   <video class="boot__world boot__film" id="world" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   <div class="crt" aria-hidden="true"><i class="crt__noise"></i><i class="crt__roll"></i></div>
+  <img class="boot__mark" src="assets/logos/kopf.webp" width="346" height="720" alt="Bloodvell Logo: gehörnter Dämonenkopf">
   <h1 class="boot__title" data-text="Bloodvell">Bloodvell</h1>
   <p class="boot__sub"><span lang="en">Rap from the dungeon since 2021</span><span lang="de">Rap aus dem Dungeon seit 2021</span></p>
   <p class="boot__save" id="save-found" hidden><span lang="en">Save file found: BLOODVELL</span><span lang="de">Spielstand gefunden: BLOODVELL</span></p>
@@ -59,7 +62,7 @@
   </div>
   <div class="trailer__screen">
     <video class="trailer__video" id="trailer-video" controls preload="none" playsinline poster="assets/trailer-poster.jpg?v=3">
-      <source src="assets/trailer.mp4?v=3" type="video/mp4">
+      <source src="assets/trailer.mp4?v=7" type="video/mp4">
     </video>
     <button class="trailer__play" id="trailer-play" type="button" hidden><i aria-hidden="true"></i><span lang="en">Watch trailer</span><span lang="de">Trailer ansehen</span></button>
   </div>
@@ -102,12 +105,13 @@
 
 <!-- About -->
 <section class="about reveal" id="about" aria-labelledby="about-title">
-  <div class="room" aria-hidden="true"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/world/about-d.webp?v=5"><img src="assets/world/about-m.webp?v=5" width="720" height="1280" loading="lazy" decoding="async" alt=""></picture></div>
+  <div class="room" aria-hidden="true"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/world/about-d.webp?v=7"><img src="assets/world/about-m.webp?v=7" width="720" height="1280" loading="lazy" decoding="async" alt=""></picture></div>
   <h2 id="about-title" class="h2"><span lang="en">Player profile</span><span lang="de">Spielerprofil</span></h2>
   <div class="about__grid">
     <div class="about__bio">
       <p><span lang="en">Bloodvell raps from the dungeon. Dark beats, trap-card energy and covers that are partly drawn by hand. Most tracks come with his partner in crime TELARAN, released on Bloody Valley Records.</span><span lang="de">Bloodvell rappt aus dem Dungeon. Dunkle Beats, Fallenkarten-Energie und Cover, die zum Teil von Hand gezeichnet sind. Die meisten Tracks entstehen mit seinem Partner in Crime TELARAN, veröffentlicht auf Bloody Valley Records.</span></p>
     </div>
+    <figure class="about__pic"><img src="assets/img/kacheln-640.webp" srcset="assets/img/kacheln-640.webp 640w, assets/img/kacheln-1200.webp 1200w" sizes="(min-width: 900px) 420px, 92vw" width="1200" height="1188" loading="lazy" decoding="async" alt="Blue tile artwork on a wall: two men with halos and burning hearts, framed by a rosary"></figure>
     <dl class="about__stats">
       <div><dt>Class</dt><dd><span lang="en">Underground rapper</span><span lang="de">Underground-Rapper</span></dd></div>
       <div><dt><span lang="en">Active since</span><span lang="de">Aktiv seit</span></dt><dd>2021</dd></div>
@@ -144,7 +148,7 @@
 <!-- Memory Card -->
 <section class="mc" id="memory-card" aria-labelledby="mc-title">
   <div class="mc__box" role="group" aria-labelledby="mc-title">
-    <div class="mc__icon" aria-hidden="true"></div>
+    <img class="mc__pic" src="assets/img/spielstand-480.webp" srcset="assets/img/spielstand-480.webp 480w, assets/img/spielstand-960.webp 960w" sizes="(min-width: 560px) 420px, 80vw" width="960" height="745" loading="lazy" decoding="async" alt="Childhood photo in front of floral wallpaper with a wooden cross, face pixelated">
     <p class="mc__slot">MEMORY CARD <span lang="en">slot 1</span><span lang="de">Steckplatz 1</span></p>
     <h2 id="mc-title" class="mc__q" data-state="ask"><span lang="en">Save your progress?</span><span lang="de">Fortschritt speichern?</span></h2>
     <div class="mc__ask">
@@ -163,11 +167,13 @@
 </main>
 
 <footer class="foot">
-  <div class="room" aria-hidden="true"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/world/foot-d.webp?v=5"><img src="assets/world/foot-m.webp?v=5" width="720" height="1280" loading="lazy" decoding="async" alt=""></picture></div>
+  <div class="room" aria-hidden="true"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/world/foot-d.webp?v=7"><img src="assets/world/foot-m.webp?v=7" width="720" height="1280" loading="lazy" decoding="async" alt=""></picture></div>
+  <img class="foot__mark" src="assets/logos/kopf.webp" width="346" height="720" loading="lazy" alt="">
   <p class="foot__word" aria-hidden="true">Bloodvell</p>
   <p class="foot__label"><span lang="en">Listen to Bloodvell everywhere</span><span lang="de">Bloodvell überall hören</span></p>
   <ul class="foot__links"><!-- aus inhalt.js --></ul>
   <noscript><p class="foot__label"><a href="https://soundcloud.com/bloodvell">SoundCloud</a> · <a href="https://music.apple.com/de/artist/bloodvell/1497466190">Apple Music</a></p></noscript>
+  <img class="foot__sign" src="assets/logos/schriftzug.webp" width="938" height="420" loading="lazy" alt="Logo-Schriftzug">
   <p class="foot__label-gag">℗ Bloody Valley Records<br><small><span lang="en">sometimes also Bloody Velly</span><span lang="de">manchmal auch Bloody Velly</span></small></p>
   <p class="foot__cheat" aria-hidden="true">↑ ↑ ↓ ↓ ← → ← → B A</p>
   <nav class="foot__legal" aria-label="Legal"><a href="presse/"><span lang="en">Press kit</span><span lang="de">Pressekit</span></a><a href="impressum/">Impressum</a><a href="datenschutz/"><span lang="en">Privacy</span><span lang="de">Datenschutz</span></a><a href="#" data-consent-settings><span lang="en">Privacy settings</span><span lang="de">Datenschutz-Einstellungen</span></a></nav>
@@ -188,6 +194,6 @@
 <script src="assets/consent.js" defer></script>
 <script src="inhalt.js?v=6" defer></script>
 <script src="assets/site.js" defer></script>
-<script src="assets/fx.js?v=5" defer></script>
+<script src="assets/fx.js?v=7" defer></script>
 </body>
 </html>

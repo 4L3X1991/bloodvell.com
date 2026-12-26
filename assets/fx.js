@@ -41,7 +41,7 @@
     const wide = matchMedia('(min-aspect-ratio: 1/1)');
     let seen = true;
     const go = () => { if (seen && !document.hidden) wv.play().catch(() => {}); else wv.pause(); };
-    const pick = () => { wv.classList.remove('is-on'); wv.src = `assets/world/start-${wide.matches ? 'd' : 'm'}.mp4?v=5`; go(); };
+    const pick = () => { wv.classList.remove('is-on'); wv.src = `assets/world/start-${wide.matches ? 'd' : 'm'}.mp4?v=7`; go(); };
     wv.muted = true;
     wv.addEventListener('playing', () => wv.classList.add('is-on'));
     wide.addEventListener('change', pick);

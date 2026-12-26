@@ -862,3 +862,18 @@ body:has(.tray:not([hidden])) .foot { padding-bottom: calc(var(--s6) + 14rem); }
 /* Schriftzug bleibt auch vor dem hellen Mond klar lesbar */
 .boot__title { filter: drop-shadow(0 3px 10px rgba(30,0,8,.85)) drop-shadow(0 0 26px rgba(30,0,8,.55)); }
 .boot__sub { text-shadow: 0 1px 2px #1a0206, 0 0 6px #1a0206, 0 0 14px #1a0206, 0 0 22px #1a0206; }
+
+/* v5 – Mikes Logos und Bilder */
+.boot__mark { position: absolute; top: 14px; left: max(14px, env(safe-area-inset-left)); width: auto; height: 76px; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+@media (min-width: 900px) { .boot__mark { height: 128px; top: 22px; left: 26px; } }
+@media (max-height: 480px) and (orientation: landscape) { .boot__mark { height: 58px; top: 10px; } }
+.about__pic { margin: 0; }
+.about__pic img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 5px #c9a24a, 0 30px 60px -16px #000; }
+.mc__pic { display: block; width: 100%; height: auto; margin: 0 0 var(--s3); box-shadow: 0 0 0 2px #8fa2ff; image-rendering: auto; }
+.foot__mark { display: block; width: auto; height: clamp(150px, 26vh, 240px); margin: 0 auto var(--s3); filter: drop-shadow(0 6px 20px rgba(0,0,0,.6)); }
+.foot__sign { display: block; width: min(78%, 400px); height: auto; margin: var(--s5) auto var(--s4); filter: drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
+@media (min-width: 900px) {
+  .about__grid { grid-template-columns: 1fr 420px; column-gap: var(--s6); align-items: start; }
+  .about__pic { grid-column: 2; grid-row: 1 / span 2; }
+  .about__stats { grid-column: 1; }
+}
