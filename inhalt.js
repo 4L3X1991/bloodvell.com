@@ -176,7 +176,7 @@ window.BLOODVELL = {
 
   // Kontakt für Booking & Features. Leer lassen = Button wird nicht angezeigt.
   kontakt: {
-    email: "",                       // z. B. "booking@bloodvell.com"
+    email: "business.bloodyvelly@gmail.com",                       // z. B. "booking@bloodvell.com"
   },
 
   // Profile ganz unten auf der Seite
