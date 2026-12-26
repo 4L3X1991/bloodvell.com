@@ -41,7 +41,7 @@
     const wide = matchMedia('(min-aspect-ratio: 1/1)');
     let seen = true;
     const go = () => { if (seen && !document.hidden) wv.play().catch(() => {}); else wv.pause(); };
-    const pick = () => { wv.classList.remove('is-on'); wv.src = `assets/world/start-${wide.matches ? 'd' : 'm'}.mp4?v=7`; go(); };
+    const pick = () => { wv.classList.remove('is-on'); wv.src = `assets/world/start-${wide.matches ? 'd' : 'm'}.mp4?v=8`; go(); };
     wv.muted = true;
     wv.addEventListener('playing', () => wv.classList.add('is-on'));
     wide.addEventListener('change', pick);
@@ -180,5 +180,56 @@
         logo.style.setProperty('--ly', (y * 12).toFixed(1) + 'px');
       });
     }
+  }
+
+  /* ---------- Spielfigur zum Drehen (24 Ansichten in einem Bild, 6 x 4) ---------- */
+  const fig = document.getElementById('figur');
+  if (fig) {
+    const N = 24, COLS = 6, ROWS = 4;
+    let pos = 0, ready = false, touched = false;
+    const show = () => {
+      const k = ((Math.round(pos) % N) + N) % N;
+      fig.style.backgroundPosition = `${(k % COLS) / (COLS - 1) * 100}% ${Math.floor(k / COLS) / (ROWS - 1) * 100}%`;
+      fig.setAttribute('aria-valuenow', k * 15);
+    };
+    const load = () => new Promise((ok) => {
+      const im = new Image();
+      im.onload = () => {
+        fig.style.backgroundImage = `url("${im.src}")`;
+        fig.style.backgroundSize = `${COLS * 100}% ${ROWS * 100}%`;
+        ready = true; show(); ok();
+      };
+      im.src = fig.dataset.src;
+    });
+    const spin = () => {
+      // eine ganze Drehung beim ersten Erscheinen
+      const t0 = performance.now(), D = 2600;
+      const step = (t) => {
+        if (touched) return;
+        const u = Math.min(1, (t - t0) / D);
+        pos = N * (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
+        show();
+        if (u < 1) requestAnimationFrame(step); else pos = 0;
+      };
+      requestAnimationFrame(step);
+    };
+    new IntersectionObserver((es, ob) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      ob.disconnect(); load();
+    }, { rootMargin: '600px' }).observe(fig);
+    new IntersectionObserver((es, ob) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      ob.disconnect();
+      if (!calm) { const go = () => (ready ? spin() : setTimeout(go, 120)); go(); }
+    }, { threshold: 0.55 }).observe(fig);
+    let x0 = null, p0 = 0;
+    fig.addEventListener('pointerdown', (ev) => { touched = true; x0 = ev.clientX; p0 = pos; fig.setPointerCapture(ev.pointerId); });
+    fig.addEventListener('pointermove', (ev) => { if (x0 === null || !ready) return; pos = p0 + (ev.clientX - x0) / fig.clientWidth * N * 0.9; show(); });
+    ['pointerup', 'pointercancel'].forEach((n) => fig.addEventListener(n, () => { x0 = null; }));
+    fig.addEventListener('keydown', (ev) => {
+      const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[ev.key];
+      if (!d) return;
+      ev.preventDefault(); touched = true; pos += d; show();
+    });
   }
 })();

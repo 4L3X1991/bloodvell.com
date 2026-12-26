@@ -877,3 +877,17 @@ body:has(.tray:not([hidden])) .foot { padding-bottom: calc(var(--s6) + 14rem); }
   .about__pic { grid-column: 2; grid-row: 1 / span 2; }
   .about__stats { grid-column: 1; }
 }
+
+/* ---------- v6: Spielfigur zum Drehen ---------- */
+.figur { margin: 0; }
+.figur__stage { aspect-ratio: 3 / 4; background: #0b0502 url("img/figur-start.webp") center / cover no-repeat; box-shadow: 0 0 0 5px #c9a24a, 0 30px 60px -16px #000; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.figur__stage:active { cursor: grabbing; }
+.figur__stage:focus-visible { outline: 3px solid #fff; outline-offset: 8px; }
+.figur__cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); margin-top: 5px; padding: var(--s2) var(--s3); background: #c9a24a; color: #160e00; }
+.figur__cap strong { font-weight: 400; letter-spacing: .06em; }
+@media (min-width: 900px) {
+  .about__bio { grid-column: 1; grid-row: 1; }
+  .figur { grid-column: 2; grid-row: 1 / span 2; }
+  .about__pic { grid-column: 1; grid-row: 2 / span 2; max-width: 520px; }
+  .about__stats { grid-column: 2; grid-row: 3; }
+}
