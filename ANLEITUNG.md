@@ -165,3 +165,9 @@ Ordner öffnen und `index.html` doppelklicken. Fast alles funktioniert so; die M
 - Das Deck nimmt die `farbe` der gerade aktiven Karte als Raumlicht an. Der Abschnitt „Neu“ nutzt automatisch das Cover des neuesten Releases als Hintergrundlicht.
 - Logos liegen in `assets/logos/` und zum Herunterladen in `presse/`, die Bilder für Profil und Memory Card in `assets/img/`.
 - Bei EPs in `inhalt.js` unter `songs` die Titel eintragen, dann erscheint das Cover auch bei der Crew.
+
+### Sicherheit (Stand Dezember 2026)
+- **Zwei-Faktor-Anmeldung** bei GitHub und bei STRATO einschalten. Wer in eines der Konten kommt, kontrolliert die Website.
+- **SSL-Zertifikat:** Kommt kostenlos und automatisch von GitHub (Let's Encrypt) und verlängert sich selbst. Bei STRATO kein SSL kaufen oder aktivieren, das gilt nur für Webspace bei STRATO.
+- **Schutzregel (CSP):** Steht oben in jeder HTML-Datei und erlaubt nur eigene Dateien sowie die Player von Apple Music und SoundCloud. Soll ein weiterer Player dazu, muss seine Adresse in `index.html` bei `frame-src`, in `assets/site.js` bei `PLAYER_HOSTS` und in die Datenschutzerklärung.
+- **Domain-Sperre bei GitHub:** Ist bloodvell.com im Konto verifiziert (TXT-Eintrag `_github-pages-challenge-...`), kann nur dieses Konto die Domain nutzen. Bei der Übergabe die Verifizierung im alten Konto löschen und im neuen Konto neu anlegen.

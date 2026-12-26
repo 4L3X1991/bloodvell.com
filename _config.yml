@@ -1,0 +1,3 @@
+# Diese Dateien liegen im Repository, werden aber nicht auf bloodvell.com ausgeliefert
+exclude:
+  - ANLEITUNG.md

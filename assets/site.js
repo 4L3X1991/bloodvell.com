@@ -10,6 +10,7 @@
 
   /* ---------- Inhalt aus inhalt.js aufbauen ---------- */
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = (u) => (/^(https:|mailto:)/i.test(String(u).trim()) ? u : '#');
   const both = (en, de) => `<span lang="en">${esc(en)}</span><span lang="de">${esc(de ?? en)}</span>`;
   const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const MONTHS_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -33,7 +34,7 @@
     rel.forEach((r, i) => {
       const dt = parseDate(r.datum);
       const [dEn, dDe] = dateShort(dt);
-      const links = Object.entries(r.links || {}).map(([name, url]) => `<a href="${esc(url)}">${esc(name)}</a>`).join(' ');
+      const links = Object.entries(r.links || {}).map(([name, url]) => `<a href="${esc(safeUrl(url))}">${esc(name)}</a>`).join(' ');
       const stats = r.falle ? `${both('Trap', 'Falle')}<span>${dt.y}</span>` : `<span>ATK/${seconds(r.laenge)}</span><span>DEF/${dt.y}</span>`;
       cardsEl.insertAdjacentHTML('beforeend', `
     <li class="card${r.falle ? ' card--trap' : ''}" style="--tone:${esc(r.farbe || '#5c6468')}">
@@ -58,7 +59,7 @@
     const n = rel[rel.length - 1];
     const [lEn, lDe] = dateLong(parseDate(n.datum));
     const fEn = n.format_en || 'Single', fDe = n.format_de || fEn;
-    const nLinks = Object.entries(n.links || {}).slice(0, 2).map(([name, url]) => `<a class="btn" href="${esc(url)}">${esc(name)}</a>`).join('\n      ');
+    const nLinks = Object.entries(n.links || {}).slice(0, 2).map(([name, url]) => `<a class="btn" href="${esc(safeUrl(url))}">${esc(name)}</a>`).join('\n      ');
     document.getElementById('neu').style.setProperty('--cover', `url("${new URL(coverSrc(n.cover, 480), location.href)}")`);
     document.getElementById('neu').insertAdjacentHTML('beforeend', `
   <img class="neu__cover" src="${esc(coverSrc(n.cover, 960))}" ${coverSet(n.cover)}
@@ -89,7 +90,7 @@
       return `<div><dt>${esc(c.name)}</dt><dd>${esc(c.tracks)}</dd>${pics}</div>`;
     }).join('');
     document.querySelector('.foot__links').innerHTML = Object.entries(data.profile || {})
-      .map(([name, url]) => `<li><a href="${esc(url)}">${esc(name)}</a></li>`).join('');
+      .map(([name, url]) => `<li><a href="${esc(safeUrl(url))}">${esc(name)}</a></li>`).join('');
   }
 
   /* ---------- Sprache (Englisch zuerst) ---------- */
@@ -181,13 +182,18 @@
   const frame = document.getElementById('tray-frame');
   const title = document.getElementById('tray-title');
   let lastTrigger = null;
+  // Nur diese Anbieter dürfen eingebettet werden (steht auch in der Schutzregel im Kopf von index.html)
+  const PLAYER_HOSTS = ['embed.music.apple.com', 'w.soundcloud.com'];
   const load = (btn) => {
+    let host = ''; try { const u = new URL(btn.dataset.embed); if (u.protocol === 'https:') host = u.hostname; } catch (e) {}
+    if (!PLAYER_HOSTS.includes(host)) return;
     const iframe = document.createElement('iframe');
     iframe.src = btn.dataset.embed;
     iframe.height = btn.dataset.height || '175';
     iframe.title = `Player: ${btn.dataset.title}`;
-    iframe.allow = 'autoplay *; encrypted-media *; clipboard-write';
-    iframe.setAttribute('sandbox', 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
+    iframe.allow = 'autoplay; encrypted-media';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.setAttribute('sandbox', 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation');
     frame.replaceChildren(iframe);
     title.textContent = btn.dataset.title;
     tray.hidden = false;
