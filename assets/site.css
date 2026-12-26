@@ -822,3 +822,5 @@ body:has(.tray:not([hidden])) .foot { padding-bottom: calc(var(--s6) + 14rem); }
   .boot__save { margin-bottom: var(--s2); }
   .boot__legal { display: none; }
 }
+/* Startknopf unter dem Gesicht im Standbild */
+.trailer__play { padding-top: 30%; }
