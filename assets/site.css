@@ -824,3 +824,38 @@ body:has(.tray:not([hidden])) .foot { padding-bottom: calc(var(--s6) + 14rem); }
 }
 /* Startknopf unter dem Gesicht im Standbild */
 .trailer__play { padding-top: 30%; }
+
+/* =====================================================================
+   v4 – Räume aus der 3D-Welt des Trailers hinter den Abschnitten
+   ===================================================================== */
+.boot { background: #1a0206; }
+.boot__world { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: -2; }
+.boot__film { opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+.boot__film.is-on { opacity: 1; }
+.boot__film::-webkit-media-controls { display: none !important; }
+.boot::before { background: linear-gradient(rgba(8,0,3,.38), rgba(8,0,3,.04) 30%, transparent 66%, rgba(5,0,2,.78) 100%); }
+
+.trailer, .deck, .about, .art, .crew, .foot { position: relative; isolation: isolate; overflow: clip; }
+.fx .reveal > .room, .fx .reveal.is-in > .room { opacity: 1 !important; translate: none !important; }
+.room { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.room img { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; max-height: 100%; object-fit: cover; }
+.room picture { display: contents; }
+.room::after { content: ""; position: absolute; inset: 0; background: var(--veil); }
+
+.trailer { background: #020a04; --veil: linear-gradient(#020a04, rgba(2,10,4,.62) 18%, rgba(2,10,4,.55) 70%, #020a04); }
+.deck { background: #0b0a0b; --veil: linear-gradient(#0b0a0b, rgba(8,7,8,.60) 16%, rgba(8,7,8,.42) 60%, #0b0a0b); }
+/* Fackellicht nimmt die Farbe der aktiven Karte an */
+.deck .room::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--room); mix-blend-mode: color; opacity: .8; }
+.deck .room::after { z-index: 2; }
+.about { background: #0b0502; --veil: linear-gradient(#0b0a0b, rgba(12,6,2,.72) 16%, rgba(12,6,2,.58) 60%, #0b0410); }
+.art { background: #0b0410; --veil: linear-gradient(#0b0410, rgba(11,4,16,.38) 18%, rgba(11,4,16,.40) 70%, #12060f); }
+.crew { background: #12060f; --veil: linear-gradient(#12060f, rgba(18,6,15,.70) 16%, rgba(18,6,15,.66) 70%, #070b24); }
+.mc { background: radial-gradient(ellipse 60% 55% at 50% 50%, #2b3fa0, transparent 80%), linear-gradient(#070b24, #070b24 70%, #14020a); }
+.foot { background: #14020a; --veil: linear-gradient(#14020a, rgba(16,1,7,.45) 22%, rgba(16,1,7,.66) 60%, rgba(8,0,3,.88)); }
+.about__stats, .art__img { box-shadow: 0 30px 60px -18px #000; }
+.art__img { box-shadow: 0 0 0 6px #f2ead8, 0 34px 60px -12px #000; }
+.crew__covers img { box-shadow: 0 0 0 2px #12060f; }
+.foot__links a { background: rgba(0,0,0,.66); }
+.trailer__text p, .deck__lede, .deck__archive, .about__bio p, .art__text p, .crew__list dd, .foot__label, .foot__cheat { text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.6); }
+.trailer .h2, .deck .h2, .about .h2, .art .h2, .crew .h2, .foot__word { text-shadow: 0 2px 18px rgba(0,0,0,.75); }
+.boot__title { grid-row: 1; align-self: start; }

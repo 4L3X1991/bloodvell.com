@@ -32,6 +32,24 @@
     reveals.forEach((el) => io.observe(el));
   }
 
+  /* ---------- Startbildschirm: Filmschleife aus dem Bloody Valley ----------
+     Das Standbild steht sofort. Der Film kommt erst nach dem Laden dazu und
+     pausiert, sobald man weiterscrollt. Nicht bei "Bewegung reduzieren" oder Datensparen. */
+  const wv = document.getElementById('world');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  if (wv && !still) {
+    const wide = matchMedia('(min-aspect-ratio: 1/1)');
+    let seen = true;
+    const go = () => { if (seen && !document.hidden) wv.play().catch(() => {}); else wv.pause(); };
+    const pick = () => { wv.classList.remove('is-on'); wv.src = `assets/world/start-${wide.matches ? 'd' : 'm'}.mp4`; go(); };
+    wv.muted = true;
+    wv.addEventListener('playing', () => wv.classList.add('is-on'));
+    wide.addEventListener('change', pick);
+    new IntersectionObserver((e) => { seen = e[0].isIntersecting; if (wv.src) go(); }).observe(wv);
+    document.addEventListener('visibilitychange', () => { if (wv.src) go(); });
+    if (document.readyState === 'complete') pick(); else addEventListener('load', pick, { once: true });
+  }
+
   /* ---------- Trailer: großer Startknopf statt winziger Leiste ---------- */
   const tv = document.getElementById('trailer-video'), tp = document.getElementById('trailer-play');
   if (tv && tp) {

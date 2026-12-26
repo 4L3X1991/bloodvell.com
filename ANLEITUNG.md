@@ -161,6 +161,6 @@ Ordner öffnen und `index.html` doppelklicken. Fast alles funktioniert so; die M
 - Schriftlizenzen: `assets/fonts/OFL-*.txt` gehören zu den Schriften und bleiben im Ordner.
 
 ### Optik (Version 3)
-- `assets/valley.js` zeichnet das Bloody Valley auf dem Startbildschirm. Ohne diese Datei bleibt ein roter Verlauf stehen.
+- `assets/world/` enthält die Räume aus der 3D-Welt des Trailers: `start-*` ist die Filmschleife vom Startbildschirm (mit Standbild), die übrigen Bilder liegen hinter den Abschnitten. `-m` ist für Handys (hochkant), `-d` für Computer (quer).
 - Das Deck nimmt die `farbe` der gerade aktiven Karte als Raumlicht an. Der Abschnitt „Neu“ nutzt automatisch das Cover des neuesten Releases als Hintergrundlicht.
 - Bei EPs in `inhalt.js` unter `songs` die Titel eintragen, dann erscheint das Cover auch bei der Crew.
