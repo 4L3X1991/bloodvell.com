@@ -891,3 +891,46 @@ body:has(.tray:not([hidden])) .foot { padding-bottom: calc(var(--s6) + 14rem); }
   .about__pic { grid-column: 1; grid-row: 2 / span 2; max-width: 520px; }
   .about__stats { grid-column: 2; grid-row: 3; }
 }
+
+/* ---------- v7: Release-Bühne (Countdown, Kathedrale, Hörprobe) ---------- */
+.drop__room { display: none; }
+.drop__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.drop__film.is-on { opacity: 1; }
+.has-drop .neu { background: #05070d; --veil: linear-gradient(#05070d, rgba(5,7,13,.10) 14%, rgba(5,7,13,.30) 46%, rgba(5,7,13,.86) 74%, #05070d); }
+.has-drop .neu::before { display: none; }
+.has-drop .neu::after { display: none; }
+.has-drop .drop__room { display: block; z-index: -1; }
+.has-drop .drop__room img, .has-drop .drop__film { position: absolute; inset: 0; width: 100%; height: min(100%, 178vw); max-height: 100%; object-fit: cover; object-position: 50% 40%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.has-drop .drop__room::after { height: 100%; }
+.has-drop .neu { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: min(118vw, 74svh); }
+.has-drop .neu__cover { grid-row: 2; width: min(100%, 26rem); }
+.has-drop .neu__text { grid-row: 1; width: 100%; max-width: 46rem; }
+.has-drop .flag { background: #d9912f; color: #140a00; margin-inline: auto; }
+.has-drop .neu__title { font-family: "Fraktur", serif; font-weight: 700; font-size: clamp(3.1rem, 14.5vw, 7rem); line-height: .92; margin: var(--s2) 0; text-shadow: 0 3px 22px #000, 0 0 60px rgba(5,7,13,.9); }
+.has-drop .neu__meta { color: #eadfce; text-shadow: 0 1px 6px #000; }
+.count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 auto var(--s4); max-width: 30rem; }
+.count__box { text-align: center; display: grid; gap: 2px; padding: 12px 4px 10px; background: #1a2c46; color: #ffc46b; outline: 2px dashed #d9912f; outline-offset: -7px; box-shadow: 0 12px 26px -12px #000; }
+.count__box b { font-weight: 400; font-size: clamp(2.4rem, 12vw, 3.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.count__box small { font-size: 1rem; color: #e9dcc6; }
+.has-drop .neu .actions { display: flex; flex-wrap: wrap; justify-content: center; }
+.neu .btn.btn--taste { background: #d9912f; border-color: #d9912f; color: #140a00; min-height: 52px; font-size: var(--step-1); display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
+.btn--taste i { width: 0; height: 0; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: currentColor; }
+.btn--taste[aria-pressed="true"] i { width: 14px; height: 16px; border: solid currentColor; border-width: 0 5px; }
+@media (max-width: 899px) { .has-drop .neu .actions .btn { width: 100%; } }
+.has-drop .boot__sub a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; display: inline-block; min-height: 44px; padding: 8px 4px; }
+@media (min-width: 900px) {
+  .has-drop .neu { grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); justify-items: start; text-align: left; align-items: center; padding: 12vh var(--gutter); min-height: 100vh; --veil: linear-gradient(#05070d, rgba(5,7,13,.05) 16%, rgba(5,7,13,.15) 80%, #05070d), linear-gradient(90deg, rgba(5,7,13,.86), rgba(5,7,13,.35) 60%, rgba(5,7,13,.55)); }
+  .has-drop .neu__cover { grid-row: 1; grid-column: 2; width: 100%; }
+  .has-drop .neu__text { grid-column: 1; }
+  .has-drop .flag, .count { margin-inline: 0; }
+  .has-drop .neu .actions { justify-content: flex-start; }
+  .has-drop .drop__room img, .has-drop .drop__film { height: 100%; -webkit-mask-image: none; mask-image: none; }
+}
+.trailer { background: #070a12; --veil: linear-gradient(#070a12, rgba(7,10,18,.55) 18%, rgba(7,10,18,.55) 70%, #070a12); }
+.trailer .h2 { color: #ffd9a0; }
+.trailer__text p { color: #eadfce; }
+.trailer__video, .trailer__screen .trailer__video { box-shadow: 0 0 0 1px rgba(217,145,47,.55), 0 0 90px -14px rgba(217,145,47,.55); }
+.trailer__play { background: radial-gradient(circle at 50% 50%, rgba(5,7,13,.62), transparent 60%); }
+.trailer__pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s3); }
+.trailer__pick .btn { background: rgba(5,7,13,.7); }
+.trailer__pick .btn[aria-pressed="true"] { background: #d9912f; border-color: #d9912f; color: #140a00; }

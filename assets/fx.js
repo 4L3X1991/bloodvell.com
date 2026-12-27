@@ -59,6 +59,22 @@
     tv.addEventListener('ended', () => { tv.controls = false; tp.hidden = false; tv.load(); });
   }
 
+  /* ---------- Trailer-Auswahl ---------- */
+  document.querySelectorAll('.trailer__pick button').forEach((b, i, all) => b.addEventListener('click', () => {
+    all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    tv.pause(); tv.poster = b.dataset.poster; tv.src = b.dataset.src; tv.controls = false; tp.hidden = false;
+  }));
+
+  /* ---------- Kathedrale hinter der neuen Single: Film nur, solange sie zu sehen ist ---------- */
+  const df = document.getElementById('drop-film');
+  if (df && !still && document.body.classList.contains('has-drop')) {
+    df.muted = true;
+    df.addEventListener('playing', () => df.classList.add('is-on'));
+    new IntersectionObserver((e) => {
+      if (e[0].isIntersecting) { if (!df.src) df.src = `assets/world/denim-${matchMedia('(min-aspect-ratio: 1/1)').matches ? 'd' : 'm'}.mp4?v=9`; df.play().catch(() => {}); } else if (df.src) df.pause();
+    }, { rootMargin: '200px' }).observe(document.getElementById('neu'));
+  }
+
   /* ---------- Raumlicht: das Deck nimmt die Farbe der aktiven Karte an ---------- */
   const deckEl = document.getElementById('deck'), listEl = document.getElementById('cards'), count = document.getElementById('deck-count');
   let active = null;

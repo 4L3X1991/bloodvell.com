@@ -49,14 +49,17 @@
         <p class="card__effect">${both(r.text_en, r.text_de)}</p>
         <p class="card__info">${both(dEn, dDe)}${r.feat ? `<br>${esc(r.feat)}` : ''}</p>
         ${r.player ? playBtn(r) : ''}
-        ${links ? `<p class="card__links">${links}</p>` : ''}
+        ${links && !(r.start && Date.parse(r.start) > Date.now()) ? `<p class="card__links">${links}</p>` : ''}
         <button class="card__return" type="button">${both('Flip back', 'Zurückdrehen')}</button>
       </div>
     </li>`);
     });
 
-    // Neueste Single = unterster Eintrag
+    // Neueste Single = unterster Eintrag. Hat sie ein "start", läuft bis dahin der Countdown.
     const n = rel[rel.length - 1];
+    const startAt = n.start ? Date.parse(n.start) : 0;
+    const soon = startAt > Date.now();
+    if (n.start) document.body.classList.add('has-drop');
     const [lEn, lDe] = dateLong(parseDate(n.datum));
     const fEn = n.format_en || 'Single', fDe = n.format_de || fEn;
     const nLinks = Object.entries(n.links || {}).slice(0, 2).map(([name, url]) => `<a class="btn" href="${esc(safeUrl(url))}">${esc(name)}</a>`).join('\n      ');
@@ -66,14 +69,42 @@
        sizes="(min-width: 900px) 460px, 88vw" width="960" height="960"
        alt="${esc(n.cover_beschreibung || `Cover of ${fullTitle(n)}`)}">
   <div class="neu__text">
-    <p class="flag">${both('New', 'Neu')}</p>
+    <p class="flag">${soon ? both('Coming', 'Bald') : n.start ? both('Out now', 'Jetzt draußen') : both('New', 'Neu')}</p>
     <h2 id="neu-title" class="neu__title">${titleHtml(n)}</h2>
-    <p class="neu__meta">${both(`${fEn}, out ${lEn}`, `${fDe}, erschienen am ${lDe}`)}</p>
+    <p class="neu__meta">${both(`${fEn}, out ${lEn}`, soon ? `${fDe}, ab ${lDe}` : `${fDe}, erschienen am ${lDe}`)}</p>
+    ${soon ? `<p class="count" id="count" role="timer" aria-live="off">${[['days', 'Tage'], ['hours', 'Stunden'], ['min', 'Min'], ['sec', 'Sek']].map(([a, b]) => `<span class="count__box"><b>00</b><small>${both(a, b)}</small></span>`).join('')}</p>` : ''}
     <div class="actions">
-      ${n.player ? playBtn(n) : ''}
-      ${nLinks}
+      ${n.player && !soon ? playBtn(n) : ''}
+      ${n.hoerprobe && (soon || !n.player) ? `<button class="btn btn--taste" type="button" id="taste" aria-pressed="false"><i aria-hidden="true"></i>${both('Hear the first 8 seconds', 'Die ersten 8 Sekunden hören')}</button>` : ''}
+      ${n.start ? `<a class="btn" href="#trailer">${both('Watch the trailer', 'Trailer ansehen')}</a>` : ''}
+      ${soon ? '' : nLinks}
     </div>
   </div>`);
+
+    // Countdown und Hörprobe
+    if (soon) {
+      const boxes = document.querySelectorAll('#count b');
+      const tick = () => {
+        const s = Math.ceil((startAt - Date.now()) / 1000);
+        if (s <= 0) { clearInterval(timer); location.reload(); return; }
+        [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => { const x = pad(v); if (boxes[i].textContent !== x) boxes[i].textContent = x; });
+      };
+      const timer = setInterval(tick, 1000); tick();
+    }
+    const taste = document.getElementById('taste');
+    if (taste) {
+      let au;
+      const off = () => { taste.setAttribute('aria-pressed', 'false'); };
+      taste.addEventListener('click', () => {
+        if (!au) { au = new Audio(n.hoerprobe); au.addEventListener('ended', off); au.addEventListener('pause', off); }
+        if (!au.paused) { au.pause(); au.currentTime = 0; return; }
+        document.querySelectorAll('video').forEach((v) => { if (!v.muted) v.pause(); });
+        au.currentTime = 0; au.play().then(() => taste.setAttribute('aria-pressed', 'true')).catch(off);
+      });
+      document.getElementById('trailer-video')?.addEventListener('play', () => { if (au) au.pause(); });
+    }
+    const sub = document.querySelector('.boot__sub');
+    if (sub && n.start) sub.innerHTML = `<a href="#neu">${soon ? both(`New single on ${lEn}`, `Neue Single am ${lDe}`) : both('New single out now', 'Neue Single jetzt draußen')}: ${esc(n.titel)}</a>`;
 
     // Deck-Zeitraum im Untertitel
     const firstYear = parseDate(rel[0].datum).y;

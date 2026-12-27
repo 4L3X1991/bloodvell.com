@@ -161,6 +161,29 @@ window.BLOODVELL = {
       },
     },
 
+    {
+      titel: "distressed vintage denim",
+      cover: "distressed-vintage-denim",
+      cover_beschreibung: "Cover of distressed vintage denim: a stone sculpture on a cross with a crown of thorns, wearing ripped vintage jeans",
+      farbe: "#35506e",
+      datum: "2027-01-01",
+      // Bis zu diesem Zeitpunkt zeigt die Seite den Countdown, danach von selbst "Jetzt draußen".
+      start: "2027-01-01T00:00:00+01:00",
+      hoerprobe: "assets/audio/distressed-vintage-denim-8s.mp3",   // kurze Hörprobe, nie der ganze Song vor dem Release
+      laenge: "1:49",
+      format_en: "Single", format_de: "Single",
+      typ_en: "Relic / Equip", typ_de: "Relikt / Ausrüstung",
+      text_en: "Equip only to a monster that has already been torn once. Every rip on this card counts as armor.",
+      text_de: "Nur an ein Monster anlegen, das schon einmal zerrissen wurde. Jeder Riss auf dieser Karte zählt als Rüstung.",
+      // Sobald der Song online ist: player eintragen und die Links unten durch die direkten ersetzen.
+      player: "",
+      links: {
+        "Spotify": "https://open.spotify.com/search/Bloodvell%20distressed%20vintage%20denim",
+        "Apple Music": "https://music.apple.com/de/artist/bloodvell/1497466190",
+        "SoundCloud": "https://soundcloud.com/bloodvell",
+      },
+    },
+
     /* ---- NEUEN RELEASE HIER DRUNTER EINFÜGEN (Vorlage in ANLEITUNG.md) ---- */
 
   ],

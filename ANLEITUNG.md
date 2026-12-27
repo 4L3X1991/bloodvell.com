@@ -16,7 +16,8 @@ Für neue Songs musst du genau **eine Datei** ändern: `inhalt.js`. Programmiere
 | `assets/site.css` | Aussehen (Farben, Schriften, Layout) | Nein |
 | `assets/site.js` | Technik (Karten drehen, Player, Easter Eggs) | Nein |
 | `assets/voice/` | Sprecher-Sounds | Nein |
-| `assets/trailer.mp4` | Trailer | Nur für neuen Trailer |
+| `assets/trailer.mp4`, `assets/trailer-*.mp4` | Trailer | Nur für neuen Trailer |
+| `assets/audio/` | Kurze Hörproben | Nur für Ankündigungen |
 | `CNAME` | Sagt GitHub, dass die Seite unter bloodvell.com läuft | Nein, nie löschen |
 
 ---
@@ -72,6 +73,8 @@ Was die Felder machen:
 | `player` | Einbett-Link für den Play-Button (siehe unten) |
 | `player_hoehe: 300` | optional, nur für EPs/Alben mit mehreren Tracks |
 | `links` | beliebig viele Buttons: `"Name": "Link"` |
+| `start` | optional, für Ankündigungen: Zeitpunkt der Veröffentlichung, z. B. `"2027-01-01T00:00:00+01:00"`. Bis dahin läuft ein Countdown, danach steht dort automatisch „Out now“ |
+| `hoerprobe` | optional, kurze Vorschau als MP3 in `assets/audio/` |
 
 **Automatisch passiert:** Der unterste Release wird oben als „Neu“ angezeigt, die Karten werden durchnummeriert (BLV-001 …), Datum und Sprache werden formatiert.
 
@@ -171,3 +174,9 @@ Ordner öffnen und `index.html` doppelklicken. Fast alles funktioniert so; die M
 - **SSL-Zertifikat:** Kommt kostenlos und automatisch von GitHub (Let's Encrypt) und verlängert sich selbst. Bei STRATO kein SSL kaufen oder aktivieren, das gilt nur für Webspace bei STRATO.
 - **Schutzregel (CSP):** Steht oben in jeder HTML-Datei und erlaubt nur eigene Dateien sowie die Player von Apple Music und SoundCloud. Soll ein weiterer Player dazu, muss seine Adresse in `index.html` bei `frame-src`, in `assets/site.js` bei `PLAYER_HOSTS` und in die Datenschutzerklärung.
 - **Domain-Sperre bei GitHub:** Ist bloodvell.com im Konto verifiziert (TXT-Eintrag `_github-pages-challenge-...`), kann nur dieses Konto die Domain nutzen. Bei der Übergabe die Verifizierung im alten Konto löschen und im neuen Konto neu anlegen.
+
+### Vorschau auf einen neuen Song (Version 9)
+- **Ablauf:** Release mit `start` und `hoerprobe` in `inhalt.js` eintragen. Am Erscheinungstag nur noch `player` und `links` mit den echten Adressen füllen, sonst stellt sich alles selbst um.
+- **Nie den ganzen Song vor dem Erscheinungstag hochladen.** Alles in diesem Repository ist öffentlich, auch wenn es auf der Seite nicht verlinkt ist. Nur kurze Hörproben.
+- **Trailer-Auswahl:** In `index.html` im Abschnitt `trailer` steht pro Trailer ein Button mit `data-src` (Video) und `data-poster` (Standbild). Der erste ist voreingestellt.
+- **Bilder des Abschnitts:** `assets/world/denim-*` (Filmschleife und Standbild) gehören zu „distressed vintage denim“. Für den nächsten Song diese Dateien ersetzen und in `index.html` und `assets/fx.js` die Zahl hinter `?v=` erhöhen.
