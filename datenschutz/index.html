@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="de" data-lang="de">
+<html lang="de" data-lang="de" data-lang-auto>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="../assets/https.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutz – BLOODVELL</title>
 <meta name="description" content="Datenschutzerklärung von bloodvell.com">
@@ -14,20 +13,64 @@
 <link rel="icon" href="../assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
 <meta name="bv-base" content="../">
-<link rel="stylesheet" href="../assets/site.css?v=10">
+<link rel="preload" href="../assets/fonts/unifrakturcook-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=11">
+<script src="../assets/lang.js?v=11"></script>
 </head>
 <body>
 <main class="page">
-<a class="page__back" href="../">← bloodvell.com</a>
-<h1>Datenschutz</h1>
+<div class="page__bar"><a class="page__back" href="../">← bloodvell.com</a><button class="page__lang" type="button" id="lang-btn" aria-label="Language / Sprache"><span class="hud__en">EN</span> / <span class="hud__de">DE</span></button></div>
+<div lang="en"><h1>Privacy</h1>
+<p>In short: this site itself sets no cookies and uses no tracking or analytics. Music players from other services are loaded only with your consent.</p>
+</div>
+<div lang="de"><h1>Datenschutz</h1>
 <p>Kurz gesagt: Diese Seite selbst setzt keine Cookies, nutzt kein Tracking und keine Analyse-Tools. Musik-Player externer Dienste werden nur mit deiner Einwilligung geladen.</p>
+</div>
 
 <div class="box" id="my-settings">
-  <p><strong>Deine Einstellung für externe Musik-Player:</strong> <span id="cs-state">noch nicht entschieden</span></p>
-  <div class="actions"><button type="button" class="btn" id="cs-deny">Ablehnen / widerrufen</button><button type="button" class="btn" id="cs-allow">Erlauben</button></div>
+  <p><strong><span lang="en">Your setting for external music players:</span><span lang="de">Deine Einstellung für externe Musik-Player:</span></strong> <span id="cs-state"><span lang="en">not decided yet</span><span lang="de">noch nicht entschieden</span></span></p>
+  <div class="actions"><button type="button" class="btn" id="cs-deny"><span lang="en">Decline / withdraw</span><span lang="de">Ablehnen / widerrufen</span></button><button type="button" class="btn" id="cs-allow"><span lang="en">Allow</span><span lang="de">Erlauben</span></button></div>
 </div>
-<script src="../assets/einstellung.js" defer></script>
+<script src="../assets/einstellung.js?v=11" defer></script>
 
+<div lang="en">
+<h2>1. Controller</h2>
+<p>Mike Mangold (Bloodvell)<br>
+Dubbenwinkel 7<br>
+21147 Hamburg<br>
+Germany<br>
+Email: <a href="mailto:business.bloodyvelly@gmail.com">business.bloodyvelly@gmail.com</a></p>
+
+<h2>2. Hosting on GitHub Pages</h2>
+<p>This site is delivered by GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, and GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands. When you open the site, GitHub processes technically necessary data, in particular your IP address, date and time, the file requested and browser details, to deliver the site and protect it from abuse. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in a secure, working website). The site cannot be delivered without an IP address. GitHub states that it also processes this data for its own purposes (security, abuse prevention) as a separate controller. Data may be transferred to GitHub, Inc. in the USA; GitHub states that it complies with the EU-U.S. Data Privacy Framework (adequacy decision of 10 July 2023, Art. 45 GDPR) and additionally relies on EU standard contractual clauses. GitHub decides how long these logs are kept; the operator of this site has no access to them and does not analyse them. Details: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+
+<h2>3. Fonts and images</h2>
+<p>Fonts, covers and sounds are stored directly on this server. No fonts are loaded from Google or other providers.</p>
+
+<h2>4. Storage in your browser</h2>
+<p>In your browser (local storage) the site remembers only: your decision on external music players (allowed/declined, with time), your language, whether sound is on or off, whether you paused the motion, whether you unlocked the secret card, and whether and when you saved your “progress”. Entries are created only when you use the function, never leave your device, and stay until you delete them in your browser settings. Legal basis: Section 25(2) no. 2 TDDDG (strictly necessary for the function you requested).</p>
+
+<h2>5. Music players from Apple Music and SoundCloud</h2>
+<p>On your first visit a notice asks whether external music players may be loaded. “Decline” and “Allow” are equal choices, and the site works fully either way. If you declined or have not decided, the site asks again when you press “Play”, and you can load the player once. Without consent no player is loaded. Only after you consent does your browser connect to Apple (Apple Distribution International Ltd., Hollyhill Industrial Estate, Cork, Ireland) or SoundCloud (SoundCloud Global Limited &amp; Co. KG, Karl-Marx-Straße 101, 12043 Berlin, Germany), sending among other things your IP address and device information. The providers may set cookies or similar storage, collect usage and device data for statistics and security (e.g. bot detection at SoundCloud), link it to an existing account, and transfer data to affiliates or service providers in the USA. Apple states that it relies on EU standard contractual clauses for transfers from the EEA (Art. 46(2)(c) GDPR). For SoundCloud, the safeguards named in its privacy policy apply. We are jointly responsible with the provider for the retrieval and transmission of the data (CJEU, C-40/17); the provider alone is responsible for further processing. Legal basis: your consent given by clicking (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). You can withdraw it at any time for the future via “Privacy settings” at the bottom of every page or at the top of this page. An open player closes immediately. You can delete cookies already set by the providers in your browser. More: <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://soundcloud.com/pages/privacy">SoundCloud</a>.</p>
+
+<h2>6. Links to music services and social media</h2>
+<p>Links to Spotify, Apple Music, Deezer, Amazon Music or SoundCloud are ordinary links. Data is sent only when you click them and open the provider’s site.</p>
+
+<h2>7. Contact by email</h2>
+<p>If you write an email, your details are used only to handle your request (Art. 6(1)(b) or (f) GDPR). Requests are deleted once dealt with, after 12 months at the latest, unless statutory retention duties apply. The mailbox is hosted by Gmail, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Data may also be transferred to Google LLC in the USA, which is certified under the EU-U.S. Data Privacy Framework (adequacy decision, Art. 45 GDPR). Details: <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>.</p>
+
+<h2>8. No analytics, no advertising</h2>
+<p>There are no visitor statistics, no advertising or social media pixels, and no disclosure to third parties for advertising.</p>
+
+<h2>9. Your rights</h2>
+<p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and the right to withdraw consent. You can also complain to a data protection authority, in particular the one where you live or the one responsible for us: Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit, Ludwig-Erhard-Str. 22, 20459 Hamburg, Germany.</p>
+
+<p class="box"><strong>Right to object:</strong> Where we process data on the basis of legitimate interests (Art. 6(1)(f) GDPR), you may object at any time on grounds relating to your particular situation (Art. 21 GDPR). An informal email is enough.</p>
+
+<p class="muted">As of: December 28, 2026</p>
+</div>
+<div lang="de">
 <h2>1. Verantwortlicher</h2>
 <p>Mike Mangold (Bloodvell)<br>
 Dubbenwinkel 7<br>
@@ -42,10 +85,10 @@ E-Mail: <a href="mailto:business.bloodyvelly@gmail.com">business.bloodyvelly@gma
 <p>Schriften, Cover und Sounds liegen direkt auf diesem Server. Es werden keine Schriften von Google oder anderen Anbietern nachgeladen.</p>
 
 <h2>4. Speicherung im Browser</h2>
-<p>Die Seite merkt sich in deinem Browser (Local Storage) nur: deine Entscheidung zu externen Musik-Playern (erlaubt/abgelehnt, mit Zeitpunkt), die gewählte Sprache, ob der Ton an oder aus ist, ob du die geheime Karte freigeschaltet hast und ob bzw. wann du den „Spielstand“ gespeichert hast. Diese Einträge werden erst angelegt, wenn du die jeweilige Funktion benutzt, verlassen dein Gerät nicht und bleiben, bis du sie in den Browser-Einstellungen löschst. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für die von dir gewünschte Funktion).</p>
+<p>Die Seite merkt sich in deinem Browser (Local Storage) nur: deine Entscheidung zu externen Musik-Playern (erlaubt/abgelehnt, mit Zeitpunkt), die gewählte Sprache, ob der Ton an oder aus ist, ob du die Bewegungen angehalten hast, ob du die geheime Karte freigeschaltet hast und ob bzw. wann du den „Spielstand“ gespeichert hast. Diese Einträge werden erst angelegt, wenn du die jeweilige Funktion benutzt, verlassen dein Gerät nicht und bleiben, bis du sie in den Browser-Einstellungen löschst. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für die von dir gewünschte Funktion).</p>
 
 <h2>5. Musik-Player von Apple Music und SoundCloud</h2>
-<p>Beim ersten Besuch fragt dich ein Hinweis, ob externe Musik-Player geladen werden dürfen; „Ablehnen“ und „Erlauben“ sind gleichwertig, und die Seite ist in beiden Fällen voll nutzbar. Hast du abgelehnt oder noch nicht entschieden, fragt die Seite beim Klick auf „Abspielen“ erneut, und du kannst den Player einmalig laden. Ohne Einwilligung wird kein Player geladen. Erst nach deiner Einwilligung stellt dein Browser eine Verbindung zu Apple (Apple Distribution International Ltd., Hollyhill Industrial Estate, Cork, Irland) bzw. SoundCloud (SoundCloud Global Limited &amp; Co. KG, Rheinsberger Str. 76/77, 10115 Berlin) her und überträgt dabei u. a. deine IP-Adresse und Geräteinformationen. Die Anbieter können Cookies und ähnliche Speicher setzen, Nutzungs- und Gerätedaten zu Statistik- und Sicherheitszwecken erheben (z. B. Bot-Erkennung bei SoundCloud), sie ggf. mit einem bestehenden Konto verknüpfen und Daten auch an verbundene Unternehmen oder Dienstleister in den USA übermitteln. Für den Abruf und die Übermittlung an den Anbieter sind wir mit diesem gemeinsam verantwortlich (EuGH, C-40/17); für die weitere Verarbeitung ist allein der Anbieter verantwortlich. Bevor ein Player zum ersten Mal geladen wird, erklärt dir das ein Hinweis, und du entscheidest. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Deine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen: über „Datenschutz-Einstellungen“ unten auf jeder Seite oder oben auf dieser Seite. Ein geöffneter Player wird dabei sofort geschlossen. Bereits gesetzte Cookies der Anbieter kannst du in deinem Browser löschen. Mehr: <a href="https://www.apple.com/de/legal/privacy/">Apple</a>, <a href="https://soundcloud.com/pages/privacy">SoundCloud</a>.</p>
+<p>Beim ersten Besuch fragt dich ein Hinweis, ob externe Musik-Player geladen werden dürfen; „Ablehnen“ und „Erlauben“ sind gleichwertig, und die Seite ist in beiden Fällen voll nutzbar. Hast du abgelehnt oder noch nicht entschieden, fragt die Seite beim Klick auf „Abspielen“ erneut, und du kannst den Player einmalig laden. Ohne Einwilligung wird kein Player geladen. Erst nach deiner Einwilligung stellt dein Browser eine Verbindung zu Apple (Apple Distribution International Ltd., Hollyhill Industrial Estate, Cork, Irland) bzw. SoundCloud (SoundCloud Global Limited &amp; Co. KG, Karl-Marx-Straße 101, 12043 Berlin) her und überträgt dabei u. a. deine IP-Adresse und Geräteinformationen. Die Anbieter können Cookies und ähnliche Speicher setzen, Nutzungs- und Gerätedaten zu Statistik- und Sicherheitszwecken erheben (z. B. Bot-Erkennung bei SoundCloud), sie ggf. mit einem bestehenden Konto verknüpfen und Daten auch an verbundene Unternehmen oder Dienstleister in den USA übermitteln. Apple stützt Übermittlungen aus dem EWR nach eigenen Angaben auf EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Für SoundCloud gelten die in dessen Datenschutzerklärung genannten Garantien. Für den Abruf und die Übermittlung an den Anbieter sind wir mit diesem gemeinsam verantwortlich (EuGH, C-40/17); für die weitere Verarbeitung ist allein der Anbieter verantwortlich. Bevor ein Player zum ersten Mal geladen wird, erklärt dir das ein Hinweis, und du entscheidest. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Deine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen: über „Datenschutz-Einstellungen“ unten auf jeder Seite oder oben auf dieser Seite. Ein geöffneter Player wird dabei sofort geschlossen. Bereits gesetzte Cookies der Anbieter kannst du in deinem Browser löschen. Mehr: <a href="https://www.apple.com/de/legal/privacy/">Apple</a>, <a href="https://soundcloud.com/pages/privacy">SoundCloud</a>.</p>
 
 <h2>6. Links zu Musikdiensten und Social Media</h2>
 <p>Links zu Spotify, Apple Music, Deezer, Amazon Music oder SoundCloud sind normale Links. Daten werden erst übertragen, wenn du sie anklickst und die Seite des jeweiligen Anbieters öffnest.</p>
@@ -61,13 +104,16 @@ E-Mail: <a href="mailto:business.bloodyvelly@gmail.com">business.bloodyvelly@gma
 
 <p class="box"><strong>Widerspruchsrecht:</strong> Soweit wir Daten auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO) verarbeiten, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Eine formlose E-Mail genügt.</p>
 
-<p class="muted">Stand: 26.12.2026</p>
+<p class="muted">Stand: 28.12.2026</p>
+</div>
 
 </main>
 <footer class="foot" style="padding-bottom:var(--s6)">
-  <nav class="foot__legal" aria-label="Rechtliches"><a href="../presse/">Pressekit</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><a href="#" data-consent-settings>Datenschutz-Einstellungen</a></nav>
+  <nav class="foot__legal" aria-label="Legal / Rechtliches"><a href="../presse/"><span lang="en">Press kit</span><span lang="de">Pressekit</span></a><a href="../impressum/"><span lang="en">Legal notice (Impressum)</span><span lang="de">Impressum</span></a><a href="../datenschutz/"><span lang="en">Privacy</span><span lang="de">Datenschutz</span></a><a href="#" data-consent-settings><span lang="en">Privacy settings</span><span lang="de">Datenschutz-Einstellungen</span></a></nav>
   <p class="foot__label-gag">℗ Bloody Valley Records</p>
 </footer>
-<script src="../assets/consent.js?v=10" defer></script>
+<script src="../assets/consent.js?v=11" defer></script>
+<script src="../assets/seite.js?v=11" defer></script>
+<script src="../assets/schutz.js?v=11" defer></script>
 </body>
 </html>

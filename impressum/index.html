@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="de" data-lang="de">
+<html lang="de" data-lang="de" data-lang-auto>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="../assets/https.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impressum – BLOODVELL</title>
 <meta name="description" content="Impressum von bloodvell.com">
@@ -14,35 +13,43 @@
 <link rel="icon" href="../assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
 <meta name="bv-base" content="../">
-<link rel="stylesheet" href="../assets/site.css?v=10">
+<link rel="preload" href="../assets/fonts/unifrakturcook-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=11">
+<script src="../assets/lang.js?v=11"></script>
 </head>
 <body>
 <main class="page">
-<a class="page__back" href="../">← bloodvell.com</a>
+<div class="page__bar"><a class="page__back" href="../">← bloodvell.com</a><button class="page__lang" type="button" id="lang-btn" aria-label="Language / Sprache"><span class="hud__en">EN</span> / <span class="hud__de">DE</span></button></div>
 <h1>Impressum</h1>
-<p class="muted">Angaben gemäß § 5 DDG</p>
+<p class="muted"><span lang="en">Legal notice. Information under Section 5 DDG (German Digital Services Act)</span><span lang="de">Angaben gemäß § 5 DDG</span></p>
 
-<h2>Anbieter</h2>
+<h2><span lang="en">Provider</span><span lang="de">Anbieter</span></h2>
 <p>Mike Mangold<br>
-Künstlername: Bloodvell<br>
+<span lang="en">Stage name</span><span lang="de">Künstlername</span>: Bloodvell<br>
 Dubbenwinkel 7<br>
 21147 Hamburg<br>
-Deutschland</p>
+<span lang="en">Germany</span><span lang="de">Deutschland</span></p>
 
-<h2>Kontakt</h2>
-<p>E-Mail: <a href="mailto:business.bloodyvelly@gmail.com">business.bloodyvelly@gmail.com</a></p>
+<h2><span lang="en">Contact</span><span lang="de">Kontakt</span></h2>
+<p><span lang="en">Email</span><span lang="de">E-Mail</span>: <a href="mailto:business.bloodyvelly@gmail.com">business.bloodyvelly@gmail.com</a></p>
 
-<h2>Musik, Cover und Texte</h2>
-<p>Musik, Cover-Artworks und Texte auf dieser Seite sind urheberrechtlich geschützt. Rechte bei den jeweiligen Urheberinnen und Urhebern. Weiterverwendung nur mit Erlaubnis; für Presse siehe <a href="../presse/">Pressekit</a>.</p>
+<h2><span lang="en">Music, covers and texts</span><span lang="de">Musik, Cover und Texte</span></h2>
+<p><span lang="en">Music, cover artwork and texts on this site are protected by copyright. Rights belong to their respective creators. Reuse only with permission; for press see the <a href="../presse/">press kit</a>.</span><span lang="de">Musik, Cover-Artworks und Texte auf dieser Seite sind urheberrechtlich geschützt. Rechte bei den jeweiligen Urheberinnen und Urhebern. Weiterverwendung nur mit Erlaubnis; für Presse siehe <a href="../presse/">Pressekit</a>.</span></p>
 
-<h2>Links zu anderen Seiten</h2>
-<p>Die Seite verlinkt auf Musikdienste wie Apple Music, Spotify oder SoundCloud. Für deren Inhalte sind die jeweiligen Anbieter verantwortlich.</p>
+<h2><span lang="en">Links to other sites</span><span lang="de">Links zu anderen Seiten</span></h2>
+<p><span lang="en">This site links to music services such as Apple Music, Spotify or SoundCloud. The respective providers are responsible for their content.</span><span lang="de">Die Seite verlinkt auf Musikdienste wie Apple Music, Spotify oder SoundCloud. Für deren Inhalte sind die jeweiligen Anbieter verantwortlich.</span></p>
+
+<h2><span lang="en">AI notice</span><span lang="de">Hinweis zu KI</span></h2>
+<p><span lang="en">The announcer voice clips on this site (for example “Press start”) were generated with AI.</span><span lang="de">Die Sprecherstimmen auf dieser Seite (zum Beispiel „Press start“) wurden mit KI erzeugt.</span></p>
 
 </main>
 <footer class="foot" style="padding-bottom:var(--s6)">
-  <nav class="foot__legal" aria-label="Rechtliches"><a href="../presse/">Pressekit</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><a href="#" data-consent-settings>Datenschutz-Einstellungen</a></nav>
+  <nav class="foot__legal" aria-label="Legal / Rechtliches"><a href="../presse/"><span lang="en">Press kit</span><span lang="de">Pressekit</span></a><a href="../impressum/"><span lang="en">Legal notice (Impressum)</span><span lang="de">Impressum</span></a><a href="../datenschutz/"><span lang="en">Privacy</span><span lang="de">Datenschutz</span></a><a href="#" data-consent-settings><span lang="en">Privacy settings</span><span lang="de">Datenschutz-Einstellungen</span></a></nav>
   <p class="foot__label-gag">℗ Bloody Valley Records</p>
 </footer>
-<script src="../assets/consent.js?v=10" defer></script>
+<script src="../assets/consent.js?v=11" defer></script>
+<script src="../assets/seite.js?v=11" defer></script>
+<script src="../assets/schutz.js?v=11" defer></script>
 </body>
 </html>

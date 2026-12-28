@@ -20,7 +20,7 @@
   const dateLong = ({ y, m, d }) => [`${MONTHS_EN[m - 1]} ${d}, ${y}`, `${d}. ${MONTHS_DE[m - 1]} ${y}`];
   const seconds = (len) => { const [mm, ss] = String(len || '0:00').split(':').map(Number); return mm * 60 + (ss || 0); };
   const coverSrc = (c, size) => (String(c).includes('.') ? c : `assets/covers/${c}-${size}.webp`);
-  const coverSet = (c) => (String(c).includes('.') ? '' : `srcset="assets/covers/${c}-480.webp 480w, assets/covers/${c}-960.webp 960w"`);
+  const coverSet = (c) => (String(c).includes('.') ? '' : `srcset="assets/covers/${esc(c)}-480.webp 480w, assets/covers/${esc(c)}-960.webp 960w"`);
   const titleHtml = (r, tag = 'small') => `${esc(r.titel)}${r.zusatz ? ` <${tag}>${esc(r.zusatz)}</${tag}>` : ''}`;
   const fullTitle = (r) => r.titel + (r.zusatz ? ` ${r.zusatz.startsWith('/') ? r.zusatz : `(${r.zusatz})`}` : '');
   const playBtn = (r) => `<button class="btn btn--play" type="button" data-embed="${esc(r.player)}"${r.player_hoehe ? ` data-height="${esc(r.player_hoehe)}"` : ''} data-title="${esc(fullTitle(r))}">${both('Play', 'Abspielen')}</button>`;
@@ -59,6 +59,9 @@
     const n = rel[rel.length - 1];
     const startAt = n.start ? Date.parse(n.start) : 0;
     const soon = startAt > Date.now();
+    // „Jetzt draußen“ erst, wenn wirklich ein Player oder ein direkter Link eingetragen ist
+    const direct = (u) => /^https:/i.test(u) && !/\/search(\/|\?|$)|\/artist\/|soundcloud\.com\/[^/]+\/?$/i.test(u);
+    const live = !n.start || !!n.player || Object.values(n.links || {}).some(direct);
     if (n.start) document.body.classList.add('has-drop');
     const [lEn, lDe] = dateLong(parseDate(n.datum));
     const fEn = n.format_en || 'Single', fDe = n.format_de || fEn;
@@ -67,11 +70,11 @@
     document.getElementById('neu').insertAdjacentHTML('beforeend', `
   <img class="neu__cover" src="${esc(coverSrc(n.cover, 960))}" ${coverSet(n.cover)}
        sizes="(min-width: 900px) 460px, 88vw" width="960" height="960"
-       alt="${esc(n.cover_beschreibung || `Cover of ${fullTitle(n)}`)}">
+       alt="${esc(n.cover_beschreibung || `Cover of ${fullTitle(n)}`)}" data-alt-de="${esc(n.cover_beschreibung_de || `Cover von ${fullTitle(n)}`)}">
   <div class="neu__text">
-    <p class="flag">${soon ? both('Coming', 'Bald') : n.start ? both('Out now', 'Jetzt draußen') : both('New', 'Neu')}</p>
+    <p class="flag">${soon ? both('Coming', 'Bald') : !live ? both('Release day', 'Release-Tag') : n.start ? both('Out now', 'Jetzt draußen') : both('New', 'Neu')}</p>
     <h2 id="neu-title" class="neu__title">${titleHtml(n)}</h2>
-    <p class="neu__meta">${both(`${fEn}, out ${lEn}`, soon ? `${fDe}, ab ${lDe}` : `${fDe}, erschienen am ${lDe}`)}</p>
+    <p class="neu__meta">${!soon && !live ? both(`${fEn}, ${lEn}. Links follow as soon as the song is live.`, `${fDe}, ${lDe}. Links folgen, sobald der Song online ist.`) : both(`${fEn}, out ${lEn}`, soon ? `${fDe}, ab ${lDe}` : `${fDe}, erschienen am ${lDe}`)}</p>
     ${soon ? `<p class="count" id="count" role="timer" aria-live="off">${[['days', 'Tage'], ['hours', 'Stunden'], ['min', 'Min'], ['sec', 'Sek']].map(([a, b]) => `<span class="count__box"><b>00</b><small>${both(a, b)}</small></span>`).join('')}</p>` : ''}
     <div class="actions">
       ${n.player && !soon ? playBtn(n) : ''}
@@ -104,7 +107,7 @@
       document.getElementById('trailer-video')?.addEventListener('play', () => { if (au) au.pause(); });
     }
     const sub = document.querySelector('.boot__sub');
-    if (sub && n.start) sub.innerHTML = `<a href="#neu">${soon ? both(`New single on ${lEn}`, `Neue Single am ${lDe}`) : both('New single out now', 'Neue Single jetzt draußen')}: ${esc(n.titel)}</a>`;
+    if (sub && n.start) sub.innerHTML = `<a href="#neu">${soon ? both(`New single on ${lEn}`, `Neue Single am ${lDe}`) : live ? both('New single out now', 'Neue Single jetzt draußen') : both(`New single, ${lEn}`, `Neue Single, ${lDe}`)}: ${esc(n.titel)}</a>`;
 
     // Deck-Zeitraum im Untertitel
     const firstYear = parseDate(rel[0].datum).y;
@@ -124,6 +127,18 @@
       .map(([name, url]) => `<li><a href="${esc(safeUrl(url))}">${esc(name)}</a></li>`).join('');
   }
 
+  /* ---------- Bildbeschreibungen folgen der Sprache ---------- */
+  const describe = () => {
+    const de = root.dataset.lang === 'de';
+    [['alt', 'altDe', 'altEn'], ['aria-label', 'labelDe', 'labelEn']].forEach(([attr, d, e]) => {
+      document.querySelectorAll(`[data-${attr === 'alt' ? 'alt' : 'label'}-de]`).forEach((el) => {
+        el.dataset[e] ??= el.getAttribute(attr) || '';
+        el.setAttribute(attr, de ? el.dataset[d] : el.dataset[e]);
+      });
+    });
+  };
+  describe();
+
   /* ---------- Sprache (Englisch zuerst) ---------- */
   const langBtn = document.getElementById('lang-btn');
   langBtn.addEventListener('click', () => {
@@ -132,6 +147,7 @@
     root.lang = next;
     store.set('bv-lang', next);
     renderSound();
+    describe();
   });
 
   /* ---------- Ton (nur nach Klick, nie automatisch) ---------- */
@@ -181,7 +197,8 @@
     e.preventDefault();
     play('press-start');
     const target = document.getElementById('neu');
-    setTimeout(() => target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), reduce ? 0 : 700);
+    // fx.js führt durchs Tor; ohne Effekte wird einfach gescrollt
+    if (!window.BVFx?.enter(target)) setTimeout(() => target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), reduce ? 0 : 700);
     target.setAttribute('tabindex', '-1');
     setTimeout(() => target.focus({ preventScroll: true }), reduce ? 0 : 1400);
   });
@@ -236,7 +253,7 @@
     const box = document.createElement('div');
     box.className = 'tray__ask';
     box.innerHTML = `<p><span lang="en">This song plays via ${prov}. Loading the player sends your IP address and device data to ${prov}, which may set cookies and analyse usage, possibly in the USA. <a href="datenschutz/">Privacy</a></span><span lang="de">Dieser Song läuft über ${prov}. Beim Laden des Players gehen deine IP-Adresse und Geräteinfos an ${prov}; der Anbieter kann Cookies setzen und die Nutzung auswerten, ggf. auch in den USA. <a href="datenschutz/">Datenschutz</a></span></p>
-      <div class="actions"><button type="button" class="btn" data-ask="once"><span lang="en">Load once</span><span lang="de">Einmal laden</span></button><button type="button" class="btn" data-ask="always"><span lang="en">Always allow players</span><span lang="de">Player immer erlauben</span></button></div>`;
+      <div class="actions"><button type="button" class="btn" data-ask="once"><span lang="en">Load once</span><span lang="de">Einmal laden</span></button><button type="button" class="btn" data-ask="always"><span lang="en">Always allow Apple Music and SoundCloud</span><span lang="de">Apple Music und SoundCloud immer erlauben</span></button></div>`;
     box.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-ask]');
       if (!b) return;

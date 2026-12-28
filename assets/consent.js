@@ -35,7 +35,7 @@
       <p class="consent-bar__text">${both(
         'This site uses no cookies and no tracking. Only if you play music, a player from Apple Music or SoundCloud is loaded. Your IP address and device data then go to that provider, which may set cookies and analyse usage, possibly in the USA. You can change this at any time.',
         'Diese Seite nutzt keine Cookies und kein Tracking. Nur wenn du Musik abspielst, wird ein Player von Apple Music oder SoundCloud geladen. Dabei gehen deine IP-Adresse und Geräteinfos an den Anbieter, der Cookies setzen und die Nutzung auswerten kann, ggf. auch in den USA. Du kannst das jederzeit ändern.'
-      )} <a href="${base}datenschutz/">${both('Privacy policy (German)', 'Datenschutzerklärung')}</a></p>
+      )} <a href="${base}datenschutz/">${both('Privacy policy', 'Datenschutzerklärung')}</a> · <a href="${base}impressum/">${both('Legal notice (Impressum)', 'Impressum')}</a></p>
       <p class="consent-bar__label">${both('External music players:', 'Externe Musik-Player:')}</p>
       <div class="consent-bar__actions">
         <button type="button" class="btn" data-consent="deny">${both('Decline', 'Ablehnen')}</button>
@@ -47,6 +47,10 @@
       if (b) api.set(b.dataset.consent === 'allow');
     });
     document.body.appendChild(banner);
+    // Platz unter der Seite, damit der Hinweis Impressum und Datenschutz im Fuß nie verdeckt
+    const room = () => document.body.style.setProperty('padding-bottom', banner.hidden ? '' : `${Math.ceil(innerHeight - banner.getBoundingClientRect().top) + 8}px`);
+    if ('ResizeObserver' in window) new ResizeObserver(room).observe(banner);
+    addEventListener('resize', room);
   }
   function showBanner(manual) {
     if (!banner) build();
@@ -56,7 +60,7 @@
     banner.hidden = false;
     if (manual) banner.querySelector('[data-consent="deny"]').focus();
   }
-  function hideBanner() { if (banner) banner.hidden = true; }
+  function hideBanner() { if (banner) { banner.hidden = true; document.body.style.removeProperty('padding-bottom'); } }
 
   /* ---------- Links "Datenschutz-Einstellungen" ---------- */
   document.addEventListener('click', (e) => {
