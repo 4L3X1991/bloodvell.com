@@ -71,7 +71,7 @@
     df.muted = true;
     df.addEventListener('playing', () => df.classList.add('is-on'));
     new IntersectionObserver((e) => {
-      if (e[0].isIntersecting) { if (!df.src) df.src = `assets/world/denim-${matchMedia('(min-aspect-ratio: 1/1)').matches ? 'd' : 'm'}.mp4?v=9`; df.play().catch(() => {}); } else if (df.src) df.pause();
+      if (e[0].isIntersecting) { if (!df.src) df.src = `assets/world/denim-${matchMedia('(min-aspect-ratio: 1/1)').matches ? 'd' : 'm'}.mp4?v=10`; df.play().catch(() => {}); } else if (df.src) df.pause();
     }, { rootMargin: '200px' }).observe(document.getElementById('neu'));
   }
 
