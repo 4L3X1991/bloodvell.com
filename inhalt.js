@@ -146,6 +146,7 @@ window.BLOODVELL = {
       titel: "this is not OKAY",
       cover: "this-is-not-okay",
       cover_beschreibung: "Cover of this is not OKAY: black-and-white artwork with a black metal logo",
+      cover_beschreibung_de: "Cover von this is not OKAY: Artwork in Schwarz-Weiß mit Black-Metal-Logo",
       farbe: "#6b6a68",
       datum: "2026-11-13",
       laenge: "2:25",
@@ -165,6 +166,7 @@ window.BLOODVELL = {
       titel: "distressed vintage denim",
       cover: "distressed-vintage-denim",
       cover_beschreibung: "Cover of distressed vintage denim: a stone sculpture on a cross with a crown of thorns, wearing ripped vintage jeans",
+      cover_beschreibung_de: "Cover von distressed vintage denim: eine Steinfigur am Kreuz mit Dornenkrone, in zerrissener Vintage-Jeans",
       farbe: "#35506e",
       datum: "2027-01-01",
       // Bis zu diesem Zeitpunkt zeigt die Seite den Countdown, danach von selbst "Jetzt draußen".

@@ -126,19 +126,13 @@ Danach dauert es 10 Minuten bis einige Stunden. Dann in GitHub unter **Settings 
 
 Empfohlen: In GitHub unter **Settings (Profil) → Pages → Add a domain** bloodvell.com verifizieren. Dann kann niemand anderes die Domain auf GitHub für sich beanspruchen.
 
-### C. Seite an Mike übergeben
-
-- **Website:** Im Repository **Settings → General → Danger Zone → Transfer ownership** an Mikes GitHub-Konto. Oder Mike unter **Settings → Collaborators** als Mitbearbeiter einladen.
-- **Domain:** Bei STRATO entweder einen Inhaberwechsel beantragen oder den **Auth-Code** für bloodvell.com anfordern, mit dem Mike die Domain zu seinem eigenen Anbieter umziehen kann.
-- Nach einem Konto-Wechsel bei GitHub den CNAME-Eintrag `www` auf `MIKES-NAME.github.io` ändern.
-
 ---
 
 ## Neu in Version 2
 
 | Datei / Ordner | Inhalt |
 | --- | --- |
-| `assets/fx.js` | Bewegung: Startbildschirm, Karten austeilen, 3D-Neigung, Holo-Folie, Ladebalken. Ohne diese Datei läuft die Seite genauso, nur ruhiger. |
+| `assets/fx.js` | Bewegung: Fackeln, Funken, Kamerafahrt, Karten austeilen und neigen, Schalter „Bewegung anhalten“. Ohne diese Datei läuft die Seite genauso, nur ruhiger. |
 | `presse/` | Pressekit: Kurzbio, Logo und Cover zum Download |
 | `impressum/` | Impressum (Pflicht!) |
 | `datenschutz/` | Datenschutzerklärung |
@@ -149,7 +143,7 @@ Empfohlen: In GitHub unter **Settings (Profil) → Pages → Add a domain** bloo
 In `inhalt.js` bei `kontakt` die E-Mail eintragen, z. B. `email: "booking@bloodvell.com"`. Ist das Feld leer, wird der Button „Booking & Features“ nicht angezeigt.
 
 ### Impressum und Datenschutz
-In `impressum/index.html` und `datenschutz/index.html` sind alle Stellen, die ausgefüllt werden müssen, rot markiert, z. B. `[Vor- und Nachname]`. **Die Seite darf erst ohne rote Platzhalter online sein.** Bei Änderungen am Angebot (z. B. Shop, Newsletter, neue eingebettete Dienste) muss die Datenschutzerklärung angepasst werden.
+Beide Seiten sind zweisprachig. Jede Änderung in `impressum/index.html` und `datenschutz/index.html` deshalb immer im deutschen **und** im englischen Text machen. Bei Änderungen am Angebot (z. B. Shop, Newsletter, neue eingebettete Dienste) muss die Datenschutzerklärung angepasst werden.
 
 ---
 
@@ -157,10 +151,9 @@ In `impressum/index.html` und `datenschutz/index.html` sind alle Stellen, die au
 
 Ordner öffnen und `index.html` doppelklicken. Fast alles funktioniert so; die Musik-Player brauchen eine Internetverbindung.
 
-### Rechtlich wichtig (Ergebnis der Prüfung, Dezember 2026)
-- Das **B-Logo mit dem farbigen Ring** (aus dem WWWW-Cover) ähnelt stark dem PlayStation-Logo. Auf dem Cover ist es Teil des Kunstwerks. **Auf der Website, im Pressekit, im Trailer oder auf Merch nicht als eigenes Logo verwenden** – dafür gibt es den Fraktur-Schriftzug (`presse/bloodvell-schriftzug.png`).
-- Nirgends „PlayStation“, „PS1“, „Sony“, „Yu-Gi-Oh!“ oder „Konami“ schreiben.
-- Neue eingebettete Dienste (z. B. YouTube) nur mit Hinweis vor dem Laden und Ergänzung in der Datenschutzerklärung.
+### Neue Dienste
+- Neue eingebettete Dienste (z. B. YouTube) nur mit Hinweis vor dem Laden und Ergänzung in der Datenschutzerklärung (deutsch **und** englisch).
+- **Schutzregel (CSP):** Steht oben in jeder HTML-Datei. Soll ein weiterer Player dazu, muss seine Adresse in `index.html` bei `frame-src` und in `assets/site.js` bei `PLAYER_HOSTS` stehen.
 - Schriftlizenzen: `assets/fonts/OFL-*.txt` gehören zu den Schriften und bleiben im Ordner.
 
 ### Optik (Version 3)
@@ -169,14 +162,14 @@ Ordner öffnen und `index.html` doppelklicken. Fast alles funktioniert so; die M
 - Logos liegen in `assets/logos/` und zum Herunterladen in `presse/`, die Bilder für Profil und Memory Card in `assets/img/`.
 - Bei EPs in `inhalt.js` unter `songs` die Titel eintragen, dann erscheint das Cover auch bei der Crew.
 
-### Sicherheit (Stand Dezember 2026)
-- **Zwei-Faktor-Anmeldung** bei GitHub und bei STRATO einschalten. Wer in eines der Konten kommt, kontrolliert die Website.
-- **SSL-Zertifikat:** Kommt kostenlos und automatisch von GitHub (Let's Encrypt) und verlängert sich selbst. Bei STRATO kein SSL kaufen oder aktivieren, das gilt nur für Webspace bei STRATO.
-- **Schutzregel (CSP):** Steht oben in jeder HTML-Datei und erlaubt nur eigene Dateien sowie die Player von Apple Music und SoundCloud. Soll ein weiterer Player dazu, muss seine Adresse in `index.html` bei `frame-src`, in `assets/site.js` bei `PLAYER_HOSTS` und in die Datenschutzerklärung.
-- **Domain-Sperre bei GitHub:** Ist bloodvell.com im Konto verifiziert (TXT-Eintrag `_github-pages-challenge-...`), kann nur dieses Konto die Domain nutzen. Bei der Übergabe die Verifizierung im alten Konto löschen und im neuen Konto neu anlegen.
-
 ### Vorschau auf einen neuen Song (Version 9)
-- **Ablauf:** Release mit `start` und `hoerprobe` in `inhalt.js` eintragen. Am Erscheinungstag nur noch `player` und `links` mit den echten Adressen füllen, sonst stellt sich alles selbst um.
+- **Ablauf:** Release mit `start` und `hoerprobe` in `inhalt.js` eintragen. Am Erscheinungstag nur noch `player` und `links` mit den echten Adressen füllen, sonst stellt sich alles selbst um. „Jetzt draußen“ erscheint erst, wenn ein Player oder ein direkter Song-Link eingetragen ist. Such- und Profil-Links zählen nicht, bis dahin steht dort „Release-Tag“.
 - **Nie den ganzen Song vor dem Erscheinungstag hochladen.** Alles in diesem Repository ist öffentlich, auch wenn es auf der Seite nicht verlinkt ist. Nur kurze Hörproben.
-- **Trailer-Auswahl:** In `index.html` im Abschnitt `trailer` steht pro Trailer ein Button mit `data-src` (Video) und `data-poster` (Standbild). Der erste ist voreingestellt.
+- **Trailer-Auswahl:** In `index.html` im Abschnitt `trailer` steht pro Trailer ein Button mit `data-src` (Video), `data-lite` (kleine Fassung für langsames Netz, 540 x 960) und `data-poster` (Standbild). Der erste ist voreingestellt.
 - **Bilder des Abschnitts:** `assets/world/denim-*` (Filmschleife und Standbild) gehören zu „distressed vintage denim“. Für den nächsten Song diese Dateien ersetzen und in `index.html` und `assets/fx.js` die Zahl hinter `?v=` erhöhen.
+
+### Lebendige Räume (Version 11)
+- In `assets/fx.js` steht unter `PLACES`, wo auf jedem Raumbild die Fackeln sitzen (Position von 0 bis 1). Wer ein Bild in `assets/world/` austauscht, passt dort die Stellen an.
+- Alles bewegt sich nur im sichtbaren Abschnitt. Der Pause-Knopf oben rechts hält alles an.
+- Covers und Logos bleiben unverändert: Der Folienglanz der Karten liegt nur auf dem Rahmen.
+- Nach Änderungen an `assets/site.css`, `site.js` oder `fx.js` in allen HTML-Dateien die Zahl hinter `?v=` erhöhen.
